@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Stardew Valley - HaikuOS</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#0a0a14;font-family:monospace;overflow:hidden;user-select:none;display:flex;flex-direction:column;align-items:center;}
+#SS{position:fixed;inset:0;background:#0a0a14;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;}
+#SS h1{color:#FFD700;font-size:22px;margin-bottom:4px;text-align:center;letter-spacing:3px;}
+#SS h2{color:#88cc66;font-size:10px;margin-bottom:14px;}
+#startCv{border:2px solid #333;margin-bottom:14px;display:block;}
+.sbtn{font-family:monospace;font-size:12px;padding:9px 28px;cursor:pointer;border-radius:3px;border:2px solid;margin:4px;display:block;width:240px;text-align:center;background:#1a0a00;}
+#btnNew{border-color:#FFD700;color:#FFD700;}#btnNew:hover{background:#3a1800;}
+#btnLoad{border-color:#44aaff;color:#88ddff;}#btnLoad:hover{background:#002233;}
+#btnDL{border-color:#00cc44;color:#00ff66;font-size:10px;}#btnDL:hover{background:#003300;}
+#startMsg{color:#ff8844;font-size:9px;min-height:13px;text-align:center;margin:5px 0;max-width:380px;}
+#G{display:none;flex-direction:column;width:640px;}
+#topbar{display:flex;background:#110900;border:2px solid #8B6914;border-bottom:none;padding:3px 5px;gap:4px;flex-wrap:wrap;width:640px;}
+.st{color:#FFD700;font-size:9px;white-space:nowrap;font-family:monospace;}.st b{color:#fff;font-weight:bold;}
+.brow{height:6px;border-left:2px solid #8B6914;border-right:2px solid #8B6914;}
+#cvBox{position:relative;width:640px;height:448px;}
+#cv{display:block;border:2px solid #8B6914;cursor:crosshair;}
+#nOv{position:absolute;top:0;left:0;pointer-events:none;}
+#bot{display:flex;width:640px;background:#0d0700;border:2px solid #8B6914;border-top:1px solid #3a2000;padding:3px;gap:2px;align-items:center;flex-wrap:wrap;}
+.tb{background:#1a0a00;border:1px solid #5a3800;color:#FFD700;font-family:monospace;font-size:9px;padding:2px 4px;cursor:pointer;border-radius:2px;}
+.tb:hover{background:#3a1a00;}.tb.act{background:#4a2200;border-color:#FFD700;color:#fff;}
+#SLEEP{border-color:#9966ff!important;color:#cc99ff!important;font-size:10px;padding:3px 7px;}
+#log{background:#080400;border:2px solid #8B6914;border-top:none;color:#a0d870;font-size:9px;padding:2px 6px;width:640px;min-height:15px;text-align:center;font-family:monospace;}
+#dlbar{width:640px;background:#001400;border:2px solid #00aa00;border-top:none;padding:3px 8px;display:flex;align-items:center;justify-content:space-between;}
+#dlbar span{color:#88ff88;font-size:9px;}
+#DLGAME{background:#003300;border:2px solid #00cc00;color:#00ff44;font-family:monospace;font-size:9px;padding:3px 8px;cursor:pointer;border-radius:2px;}
+#modal{display:none;position:absolute;top:20px;left:50%;margin-left:-183px;background:#0d0800;border:3px solid #8B6914;padding:8px 10px;z-index:300;width:366px;max-height:450px;overflow-y:auto;}
+#modal::-webkit-scrollbar{width:4px;}#modal::-webkit-scrollbar-thumb{background:#8B6914;}
+#modal h3{color:#FFD700;font-size:10px;margin-bottom:5px;text-align:center;border-bottom:1px solid #5a3800;padding-bottom:3px;}
+#modal p{color:#ccc;font-size:9px;line-height:1.7;margin-bottom:4px;}
+.mr{display:flex;justify-content:space-between;align-items:center;margin:2px 0;font-size:9px;border-bottom:1px solid #1a0e00;padding:2px 0;gap:3px;color:#aaa;}
+.mb{background:#102800;border:1px solid #2a6000;color:#8f8;font-family:monospace;font-size:8px;padding:2px 3px;cursor:pointer;}
+.mb:hover{background:#1a4000;}
+.mc{background:#280010;border:1px solid #600030;color:#f88;font-family:monospace;font-size:9px;padding:3px 8px;cursor:pointer;margin-top:6px;display:block;width:100%;text-align:center;}
+</style>
+</head>
+<body>
+
+<div id="SS">
+<h1>STARDEW VALLEY</h1>
+<h2>HaikuOS Edition - Block Graphics</h2>
+<canvas id="startCv" width="400" height="110"></canvas>
+<button class="sbtn" id="btnNew">[ NEW GAME ]</button>
+<button class="sbtn" id="btnLoad">[ LOAD SAVE ]</button>
+<button class="sbtn" id="btnDL">[ DOWNLOAD .HTML ]</button>
+<div id="startMsg"></div>
+</div>
+
+<div id="G">
+<div id="topbar">
+<div class="st">Day<b id="sD">1</b> <b id="sSs">Spring</b></div>
+<div class="st"><b id="sTm">6:00AM</b></div>
+<div class="st">Gold:<b id="sGo">500</b></div>
+<div class="st">HP:<b id="sHP">100</b>/<b id="sMH">100</b></div>
+<div class="st">NRG:<b id="sEN">100</b></div>
+<div class="st">SLP:<b id="sSL">100</b></div>
+<div class="st">MND:<b id="sMN">100</b></div>
+<div class="st">Lv<b id="sLV">1</b></div>
+<div class="st"><b id="sZN">Farm</b></div>
+<div class="st">ARM:<b id="sAR">None</b> WPN:<b id="sWP">Fists</b></div>
+<div class="st">XP:<b id="sXP">0</b>/<b id="sXN">100</b></div>
+<div class="st">Q:<b id="sQD">0</b></div>
+</div>
+<div class="brow" style="background:#300"><div id="hpf" style="height:100%;width:100%;background:#c84400;transition:width .2s"></div></div>
+<div class="brow" style="background:#002244"><div id="nrf" style="height:100%;width:100%;background:#0088cc;transition:width .2s"></div></div>
+<div class="brow" style="background:#1a0030"><div id="slf" style="height:100%;width:100%;background:#8800aa;transition:width .2s"></div></div>
+<div class="brow" style="background:#001a00"><div id="mnf" style="height:100%;width:100%;background:#006600;transition:width .2s"></div></div>
+<div id="cvBox">
+<canvas id="cv" width="640" height="448"></canvas>
+<canvas id="nOv" width="640" height="448"></canvas>
+<div id="modal"><h3 id="mT">Menu</h3><div id="mB"></div><button class="mc" id="mClose">[ Close ]</button></div>
+</div>
+<div id="bot">
+<span style="color:#FFD700;font-size:8px">TOOL:</span>
+<button class="tb act" id="t-hoe">HOE</button>
+<button class="tb" id="t-seed">SEED</button>
+<button class="tb" id="t-water">WATR</button>
+<button class="tb" id="t-harvest">PICK</button>
+<button class="tb" id="t-axe">AXE</button>
+<button class="tb" id="t-pick">MINE</button>
+<button class="tb" id="t-sword">FGHT</button>
+<button class="tb" id="t-rod">FISH</button>
+<button class="tb" id="t-pet">PET</button>
+<button class="tb" id="SLEEP">[ SLEEP ]</button>
+<div style="flex:1"></div>
+<button class="tb" style="border-color:#4fc;color:#4fc" id="bSHOP">SHOP</button>
+<button class="tb" style="border-color:#fa4;color:#fa4" id="bINV">BAG</button>
+<button class="tb" style="border-color:#f9c;color:#f9c" id="bNPC">NPC</button>
+<button class="tb" style="border-color:#88f;color:#88f" id="bQST">QUEST</button>
+<button class="tb" style="border-color:#f84;color:#f84" id="bCRF">CRAFT</button>
+<button class="tb" style="border-color:#8f8;color:#8f8" id="bSAV">SAVE</button>
+</div>
+<div id="log">WASD=move Space=use 1-9=tool E=bag Q=quests C=craft N=npc Z=help</div>
+<div id="dlbar">
+<span>Single HTML - open in WebPositive on HaikuOS - works 100% offline</span>
+<button id="DLGAME">[ DOWNLOAD .HTML ]</button>
+</div>
+</div>
+
+<script>
+// =====================================================
+// HaikuWebKit / WebPositive compatibility:
+// - ES5 only: var, function, no const/let/arrow/template
+// - No Web Audio API (unreliable on WebKitLegacy)
+// - No Google Fonts (offline file:// use)
+// - No emoji in canvas (unreliable rendering)
+// - Block/pixel graphics only
+// - Canvas 2D, rAF, localStorage, addEventListener: OK
+// =====================================================
+
+function sfx(){} // silent - audio unreliable on WebKitLegacy
+
+// ── TILE SIZE & VIEWPORT ──────────────────────────────
+var TW=32, VW=20, VH=14;
+var SEASONS=['Spring','Summer','Fall','Winter'];
+var SBG={Spring:'#5ab52a',Summer:'#3d9e1a',Fall:'#8B7355',Winter:'#c8dff0'};
+var GRD={Spring:3,Summer:2,Fall:4,Winter:99};
+var CROPD={
+Spring:{n:'Strawberry',g:55,col:'#ff5588'},
+Summer:{n:'Melon',g:90,col:'#ffcc00'},
+Fall:{n:'Pumpkin',g:70,col:'#ff7700'},
+Winter:{n:'IceBerry',g:45,col:'#88ccff'}
+};
+
+// ── TILE TYPES ────────────────────────────────────────
+var T={
+GRASS:0,TILLED:1,GROWING:2,GROWN:3,
+TREE:4,STUMP:5,ROCK:6,WATER:7,SAND:8,SNOW:9,
+PATH:10,FENCE:11,HOUSE:12,BED:13,SHOPB:14,
+NPC:15,WELL:16,BARN:17,SIGN:18,POND:19,FISHSPOT:20,
+ROAD:21,BAMBOO:22,HERB:23,FLOWER:24,MUSH:25,
+CAVE_ENT:26,CF:27,CW:28,ORE:29,LADD:30,CHEST:31,
+HF:32,HW:33,LAVA:34,HPORT:35,
+// New cave tiles
+CRYSTAL:36,CROOM:37,CBOSS:38,TRAP:39,CWATER:40
+};
+
+// ── ARMOR PROGRESSION ─────────────────────────────────
+var ARMORS=[
+{id:'none',n:'None',def:0,col:'#5570cc'},
+{id:'bamboo',n:'Bamboo',def:4,col:'#88aa44'},
+{id:'wood',n:'Wood',def:8,col:'#8B5A2B'},
+{id:'plastic',n:'Plastic',def:12,col:'#4488cc'},
+{id:'stone',n:'Stone',def:18,col:'#8888aa'},
+{id:'reinf',n:'Reinf.Stone',def:26,col:'#6688cc'},
+{id:'layered',n:'Layered',def:38,col:'#8844ff'}
+];
+
+// ── WEAPONS ───────────────────────────────────────────
+var WEAPONS={
+fists:{n:'Fists',atk:5,range:1},
+stick:{n:'Stick',atk:9,range:1},
+stone_sw:{n:'StoneSword',atk:15,range:1},
+iron_sw:{n:'IronSword',atk:24,range:1},
+gold_sw:{n:'GoldSword',atk:36,range:1},
+spear:{n:'Spear',atk:20,range:2},
+axe_w:{n:'BattleAxe',atk:30,range:1},
+bow:{n:'Bow',atk:22,range:5},
+staff:{n:'MagicStaff',atk:42,range:4},
+hell_blade:{n:'HellBlade',atk:60,range:1},
+crystal_staff:{n:'CrystalStaff',atk:50,range:4}
+};
+
+// ── HERBS ─────────────────────────────────────────────
+var HERBS={
+lavender:{n:'Lavender',v:30,heal:15,mental:10},
+chamomile:{n:'Chamomile',v:25,heal:20,nrg:15},
+fireblossom:{n:'Fireblossom',v:80,atk:8},
+moonshade:{n:'Moonshade',v:70,mental:30,sleep:20},
+peaceroot:{n:'PeaceRoot',v:35,mental:40,heal:10},
+glowcap:{n:'Glowcap',v:55,torch:true},
+hellspice:{n:'Hellspice',v:120,atk:15},
+crystalherb:{n:'CrystalHerb',v:90,heal:30,def:5}
+};
+var HKEYS=['lavender','chamomile','fireblossom','moonshade','peaceroot','glowcap','hellspice','crystalherb'];
+
+// ── ANIMALS ───────────────────────────────────────────
+var ANIMALS={
+chicken:{n:'Chicken',pn:'Egg',pv:25,days:1,col:'#cc8800'},
+cow:{n:'Cow',pn:'Milk',pv:40,days:2,col:'#884422'},
+sheep:{n:'Sheep',pn:'Wool',pv:60,days:3,col:'#ddddcc'},
+pig:{n:'Pig',pn:'Truffle',pv:120,days:4,col:'#ffaaaa'},
+duck:{n:'Duck',pn:'Feather',pv:50,days:2,col:'#88aa44'},
+rabbit:{n:'Rabbit',pn:'RabbitFoot',pv:80,days:3,col:'#ccbbaa'},
+goat:{n:'Goat',pn:'Butter',pv:90,days:2,col:'#aabb88'},
+alpaca:{n:'Alpaca',pn:'FineWool',pv:150,days:5,col:'#ddcc88'}
+};
+
+// ── PETS ──────────────────────────────────────────────
+var PETS={
+dog:{n:'Dog',atk:12,col:'#aa6622'},
+cat:{n:'Cat',atk:8,col:'#888866'},
+fox:{n:'Fox',atk:15,col:'#cc6622'},
+wolf:{n:'Wolf',atk:22,col:'#556677'}
+};
+
+// ── NPC DATA (for visitors + village) ─────────────────
+var NPC_INFO={
+Pierre:{col:'#cc8844',hcol:'#aa6622',bcol:'#4444aa'},
+Emily:{col:'#ffaacc',hcol:'#aa6688',bcol:'#cc44aa'},
+Harvey:{col:'#aaccff',hcol:'#885533',bcol:'#3366aa'},
+Willy:{col:'#8844aa',hcol:'#553300',bcol:'#225599'},
+Wizard:{col:'#cc44ff',hcol:'#334466',bcol:'#221144'},
+Marnie:{col:'#ff8844',hcol:'#996633',bcol:'#884422'},
+Linus:{col:'#88aa66',hcol:'#664422',bcol:'#3a5a2a'}
+};
+
+// ── MONSTER TYPES ─────────────────────────────────────
+var MT={
+// Regular monsters
+slime:{n:'Slime',hp:20,atk:4,xp:12,g:8,spd:1,col:'#44cc44',bcol:'#228822',body:'circle'},
+bat:{n:'Bat',hp:15,atk:6,xp:18,g:10,spd:1.5,col:'#884488',bcol:'#552255',body:'diamond'},
+ghost:{n:'Ghost',hp:25,atk:8,xp:25,g:15,spd:.8,col:'#aaddff',bcol:'#8899cc',body:'circle',proj:true},
+skeleton:{n:'Skeleton',hp:45,atk:12,xp:40,g:22,spd:1,col:'#ccccaa',bcol:'#aaaa88',body:'rect'},
+shadow:{n:'Shadow',hp:60,atk:16,xp:65,g:38,spd:1.2,col:'#334466',bcol:'#223355',body:'circle'},
+mummy:{n:'Mummy',hp:80,atk:20,xp:80,g:50,spd:.7,col:'#aa8844',bcol:'#886622',body:'rect'},
+golem:{n:'Golem',hp:110,atk:25,xp:110,g:70,spd:.5,col:'#888888',bcol:'#666666',body:'rect',proj:true},
+serpent:{n:'Serpent',hp:140,atk:32,xp:150,g:100,spd:1.3,col:'#228822',bcol:'#115511',body:'diamond'},
+// Hell monsters
+imp:{n:'Imp',hp:30,atk:10,xp:30,g:20,spd:2,col:'#aa44aa',bcol:'#882288',body:'circle',proj:true},
+demon_p:{n:'PurpleDemon',hp:70,atk:22,xp:80,g:55,spd:1.1,col:'#8800cc',bcol:'#550088',body:'rect'},
+demon_r:{n:'RedDemon',hp:90,atk:28,xp:100,g:75,spd:1.2,col:'#cc0000',bcol:'#880000',body:'rect'},
+// Cave Bosses (7 total + 1 hell boss)
+slime_king:{n:'SLIME KING',hp:500,atk:18,xp:600,g:400,spd:.7,col:'#00cc00',bcol:'#008800',body:'circle',boss:true,proj:true,minion:'slime',special:'8way'},
+bat_queen:{n:'BAT QUEEN',hp:400,atk:14,xp:500,g:350,spd:1.5,col:'#6600aa',bcol:'#440077',body:'diamond',boss:true,circle:true,minion:'bat',special:'circle'},
+bone_lord:{n:'BONE LORD',hp:700,atk:35,xp:900,g:600,spd:.9,col:'#cccc88',bcol:'#aaaa66',body:'rect',boss:true,proj:true,minion:'skeleton',special:'triple'},
+spider_queen:{n:'SPIDER QUEEN',hp:600,atk:28,xp:750,g:500,spd:1.3,col:'#224422',bcol:'#112211',body:'circle',boss:true,proj:true,minion:'shadow',special:'web'},
+crystal_golem:{n:'CRYSTAL GOLEM',hp:900,atk:40,xp:1100,g:800,spd:.6,col:'#88eeff',bcol:'#446688',body:'rect',boss:true,proj:true,minion:'golem',special:'burst'},
+cave_dragon:{n:'CAVE DRAGON',hp:1200,atk:55,xp:1800,g:1200,spd:1,col:'#226622',bcol:'#114411',body:'diamond',boss:true,proj:true,minion:'serpent',special:'sweep'},
+necromancer:{n:'NECROMANCER',hp:1000,atk:45,xp:1400,g:900,spd:.8,col:'#553388',bcol:'#331166',body:'rect',boss:true,proj:true,minion:'mummy',special:'summon'},
+// Hell boss
+hell_lord:{n:'HELL LORD',hp:2500,atk:85,xp:3500,g:3500,spd:1.1,col:'#880000',bcol:'#550000',body:'rect',boss:true,proj:true,minion:'demon_r',special:'inferno'}
+};
+
+// Boss schedule: floor -> bossType
+var BOSSES={3:'slime_king',5:'bat_queen',8:'bone_lord',10:'spider_queen',13:'crystal_golem',16:'cave_dragon',19:'necromancer'};
+var FISH=['Carp','Catfish','Tuna','Sardine','Eel','Octopus','Sunfish','Pufferfish','Ghostfish','Anglerfish'];
+var FISHG={Spring:35,Summer:75,Fall:55,Winter:95};
+var VISITORS=['Pierre','Emily','Harvey','Willy','Wizard','Marnie','Linus'];
+
+// ── WORLD GEN ─────────────────────────────────────────
+var worldSeed=Math.floor(Math.random()*99999)+1;
+function hash(x,y,s){
+s=s||worldSeed;
+var h=(s^(x*374761393)^(y*668265263));
+h=((h^(h>>13))*1274126177);
+return((h^(h>>16))>>>0)/0xFFFFFFFF;
+}
+function noise(x,y){
+var ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy;
+var a=hash(ix,iy),b=hash(ix+1,iy),c=hash(ix,iy+1),d=hash(ix+1,iy+1);
+var ux=fx*fx*(3-2*fx),uy=fy*fy*(3-2*fy);
+return a*(1-ux)*(1-uy)+b*ux*(1-uy)+c*(1-ux)*uy+d*ux*uy;
+}
+function fbm(x,y,oct){
+oct=oct||4;var v=0,a=1,f=1,mx=0;
+for(var i=0;i<oct;i++){v+=noise(x*f,y*f)*a;mx+=a;a*=.5;f*=2;}
+return v/mx;
+}
+
+// ── CAVE GENERATION - Cellular Automata + Rooms ───────
+// Much better than pure fbm: uses CA + room carving
+function buildCaveCA(fl) {
+var g=[], r, c, i;
+// Init with noise-based walls
+for(r=0;r<VH;r++){g[r]=[];for(c=0;c<VW;c++){g[r][c]=hash(c+fl*37,r+fl*41,worldSeed+5)<0.45?1:0;}}
+// Border is always wall
+for(c=0;c<VW;c++){g[0][c]=1;g[VH-1][c]=1;}
+for(r=0;r<VH;r++){g[r][0]=1;g[r][VW-1]=1;}
+// Cellular automata passes
+for(var pass=0;pass<4;pass++){
+var ng2=[];
+for(r=0;r<VH;r++){ng2[r]=[];for(c=0;c<VW;c++){
+if(r===0||r===VH-1||c===0||c===VW-1){ng2[r][c]=1;continue;}
+var walls=0;
+for(var dr=-1;dr<=1;dr++)for(var dc=-1;dc<=1;dc++)if(dr!==0||dc!==0){var nr=r+dr,nc=c+dc;if(nr<0||nr>=VH||nc<0||nc>=VW)walls++;else walls+=g[nr][nc];}
+ng2[r][c]=(walls>=5)?1:0;
+}}
+g=ng2;
+}
+// Carve guaranteed rooms for boss/chest areas
+var rooms=[
+[2,2,4,5],[2,13,4,5],[8,2,4,5],[8,13,4,5],
+[4,8,5,4]
+];
+for(i=0;i<rooms.length;i++){
+var rm=rooms[i];
+for(r=rm[0];r<rm[0]+rm[2]&&r<VH-1;r++)
+for(c=rm[1];c<rm[1]+rm[3]&&c<VW-1;c++)
+if(r>0&&c>0) g[r][c]=0;
+}
+// Connect rooms with corridors
+var corridors=[[3,6,3,12],[5,9,9,9],[3,6,9,6],[3,12,9,12]];
+for(i=0;i<corridors.length;i++){
+var co=corridors[i];
+var r1=co[0],c1=co[1],r2=co[2],c2=co[3];
+var rr=Math.min(r1,r2),rc=Math.max(r1,r2),cr=Math.min(c1,c2),cc=Math.max(c1,c2);
+for(r=rr;r<=rc;r++)if(r>0&&r<VH-1)g[r][c1]=0;
+for(c=cr;c<=cc;c++)if(c>0&&c<VW-1)g[r2][c]=0;
+}
+return g;
+}
+
+// Build full cave tile map from CA grid
+function buildCave(fl) {
+var caGrid=buildCaveCA(fl);
+var gmap=[], r, c, p, i;
+for(r=0;r<VH;r++){gmap[r]=[];for(c=0;c<VW;c++){gmap[r][c]={t:caGrid[r][c]?T.CW:T.CF,d:{}};}}
+
+// Ore type by depth
+var oreType=fl<=2?'coal':fl<=4?'iron':fl<=6?'gold':fl<=9?'ruby':'diamond';
+// Special ore: crystal on floors 7+
+var crystalChance=(fl>=7)?0.04:0;
+var oreChance=0.08+fl*0.012;
+
+// Place ores, crystals, traps
+var floors=fTiles(gmap,T.CF);
+for(i=0;i<floors.length;i++){
+var rr=floors[i][0],cc=floors[i][1];
+var h2=hash(cc+fl*100,rr+fl*100);
+if(h2<crystalChance){gmap[rr][cc]={t:T.CRYSTAL,d:{}};}
+else if(h2<crystalChance+oreChance){gmap[rr][cc]={t:T.ORE,d:{tp:oreType}};}
+else if(h2>0.97&&fl>3){gmap[rr][cc]={t:T.TRAP,d:{triggered:false}};}
+}
+
+// Place cave water pools on mid floors
+if(fl>=4&&fl<=8){
+var waterStart=hash(fl*7,fl*3,worldSeed+11);
+var wr=2+Math.floor(waterStart*4), wc=8+Math.floor(waterStart*6);
+for(r=wr;r<=wr+1&&r<VH-1;r++)for(c=wc;c<=wc+2&&c<VW-1;c++)if(gmap[r][c].t===T.CF)gmap[r][c]={t:T.CWATER,d:{}};
+}
+
+// Refresh floor list after terrain modification
+floors=fTiles(gmap,T.CF);
+shuf(floors);
+
+// Place ladders
+if(floors.length>0){p=floors.pop();gmap[p[0]][p[1]]={t:T.LADD,d:{dir:'up'}};}
+if(fl<20&&floors.length>0){p=floors.pop();gmap[p[0]][p[1]]={t:T.LADD,d:{dir:'down'}};}
+// Place chests (1 normal, 1 rare on deep floors)
+if(floors.length>0){p=floors.pop();gmap[p[0]][p[1]]={t:T.CHEST,d:{open:false,fl:fl}};}
+if(fl>4&&floors.length>0){p=floors.pop();gmap[p[0]][p[1]]={t:T.CHEST,d:{open:false,fl:fl,rare:true}};}
+// Mark boss room tile
+var bt=BOSSES[fl];
+G.monsters=[];G.projectiles=[];
+if(bt&&!G.bossKilled[bt]&&floors.length>0){
+p=floors.pop();
+gmap[p[0]][p[1]]={t:T.CBOSS,d:{}};
+spawnBoss(bt,p[0],p[1]);
+}
+
+// Spawn regular monsters
+var pool;
+if(fl<=2) pool=['slime','bat'];
+else if(fl<=4) pool=['bat','ghost','skeleton'];
+else if(fl<=7) pool=['skeleton','shadow','mummy'];
+else if(fl<=11) pool=['mummy','golem','serpent'];
+else pool=['golem','serpent','ghost','shadow'];
+
+var cnt=Math.min(4+fl*2,floors.length-2);
+shuf(floors);
+for(i=0;i<cnt&&i<floors.length;i++) spawnMon(pool[Math.floor(Math.random()*pool.length)],floors[i][0],floors[i][1]);
+return gmap;
+}
+
+function buildHell(fl) {
+var gmap=[], r, c, p, v;
+for(r=0;r<VH;r++){gmap[r]=[];for(c=0;c<VW;c++){
+if(r===0||r===VH-1||c===0||c===VW-1){gmap[r][c]={t:T.HW,d:{}};continue;}
+v=fbm((c+fl*50)/7,(r+fl*50)/7);
+if(v>.35){
+gmap[r][c]=(hash(c+fl*200,r+fl*200)<.07)?{t:T.LAVA,d:{}}:{t:T.HF,d:{}};
+} else {gmap[r][c]={t:T.HW,d:{}};}
+}}
+var floors=fTiles(gmap,T.HF);shuf(floors);
+if(floors.length>0){p=floors.pop();gmap[p[0]][p[1]]={t:T.LADD,d:{dir:'up'}};}
+if(fl<5&&floors.length>0){p=floors.pop();gmap[p[0]][p[1]]={t:T.LADD,d:{dir:'down'}};}
+if(floors.length>0){p=floors.pop();gmap[p[0]][p[1]]={t:T.CHEST,d:{open:false,fl:fl,rare:true}};}
+G.monsters=[];G.projectiles=[];
+if(fl===3&&!G.bossKilled.hell_lord&&floors.length>0){p=floors.pop();spawnBoss('hell_lord',p[0],p[1]);}
+var pool=['imp','demon_p','demon_r'],cnt=Math.min(6+fl*3,floors.length-2);shuf(floors);
+for(var i=0;i<cnt&&i<floors.length;i++) spawnMon(pool[Math.floor(Math.random()*pool.length)],floors[i][0],floors[i][1]);
+return gmap;
+}
+
+function buildFarm() {
+var g=ng(),r,c,dr,dc;
+for(c=0;c<VW;c++){g[0][c].t=T.FENCE;g[VH-1][c].t=T.FENCE;}
+for(r=0;r<VH;r++){g[r][0].t=T.FENCE;g[r][VW-1].t=T.PATH;}
+// House 3x3
+for(dr=0;dr<3;dr++)for(dc=0;dc<3;dc++)g[1+dr][16+dc].t=T.HOUSE;
+g[2][17].t=T.BED;
+// Pond
+for(r=9;r<12;r++)for(c=1;c<4;c++)g[r][c].t=T.POND;
+g[10][2].t=T.FISHSPOT;
+// Trees, rocks, bamboo, herbs, flowers
+[[2,1],[3,1],[2,2],[12,1],[12,2],[1,10],[2,10]].forEach(function(rc){g[rc[0]][rc[1]].t=T.TREE;});
+[[5,12],[7,14],[9,13],[4,16]].forEach(function(rc){g[rc[0]][rc[1]].t=T.ROCK;});
+[[2,4],[3,4]].forEach(function(rc){g[rc[0]][rc[1]].t=T.BAMBOO;});
+[[6,2],[7,2]].forEach(function(rc){g[rc[0]][rc[1]].t=T.HERB;g[rc[0]][rc[1]].d={ht:'lavender'};});
+[[8,8],[9,9]].forEach(function(rc){g[rc[0]][rc[1]].t=T.HERB;g[rc[0]][rc[1]].d={ht:'chamomile'};});
+[[3,7],[4,7]].forEach(function(rc){g[rc[0]][rc[1]].t=T.FLOWER;});
+g[11][7].t=T.MUSH;
+// Barn
+for(dr=0;dr<3;dr++)for(dc=0;dc<3;dc++)g[10+dr][15+dc].t=T.BARN;
+// Entrances
+g[VH-2][10].t=T.CAVE_ENT;
+g[6][5].t=T.HPORT;g[6][5].d={locked:true};
+g[4][9].t=T.SIGN;g[4][9].d={msg:'Welcome! Cave=south Village=right Bed=house to sleep'};
+for(r=5;r<8;r++) g[r][VW-1].t=T.PATH;
+return g;
+}
+
+function buildVillage() {
+var g=ng(),r,c,dr,dc,i;
+for(c=0;c<VW;c++){g[0][c].t=T.FENCE;g[VH-1][c].t=T.FENCE;}
+for(r=0;r<VH;r++){g[r][0].t=T.PATH;g[r][VW-1].t=T.FENCE;}
+for(r=1;r<VH-1;r++)for(c=1;c<VW-1;c++) g[r][c].t=T.GRASS;
+for(c=1;c<VW-1;c++) g[7][c].t=T.ROAD;
+for(r=1;r<VH-1;r++) g[r][10].t=T.ROAD;
+for(dr=0;dr<4;dr++)for(dc=0;dc<5;dc++) g[1+dr][1+dc].t=T.SHOPB;
+g[7][10].t=T.WELL;
+var npcs=[{r:5,c:8,n:'Pierre'},{r:3,c:12,n:'Emily'},{r:9,c:5,n:'Harvey'},
+{r:11,c:14,n:'Willy'},{r:4,c:17,n:'Wizard'},{r:9,c:12,n:'Marnie'},{r:12,c:7,n:'Linus'}];
+for(i=0;i<npcs.length;i++){g[npcs[i].r][npcs[i].c].t=T.NPC;g[npcs[i].r][npcs[i].c].d={npc:npcs[i].n};}
+[[2,15],[2,16],[12,14]].forEach(function(rc){g[rc[0]][rc[1]].t=T.TREE;});
+return g;
+}
+
+function ng(){
+var g=[];
+for(var r=0;r<VH;r++){g[r]=[];for(var c=0;c<VW;c++)g[r][c]={t:T.GRASS,d:{}};}
+return g;
+}
+function fTiles(gmap,type){
+var res=[];
+for(var row=1;row<VH-1;row++)for(var col=1;col<VW-1;col++)if(gmap[row][col].t===type)res.push([row,col]);
+return res;
+}
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=a[i];a[i]=a[j];a[j]=tmp;}return a;}
+
+// ── MAP STATE ─────────────────────────────────────────
+var MAPS={farm:null,village:null,cave:null,hell:null};
+function initMaps(){MAPS.farm=buildFarm();MAPS.village=buildVillage();}
+function curMap(){return MAPS[G.zone]||null;}
+function getTile(r,c){var m=curMap();if(m&&m[r]&&m[r][c])return m[r][c];return{t:T.GRASS,d:{}};}
+function setTile(r,c,tp,d){var m=curMap();if(m&&m[r]&&m[r][c])m[r][c]={t:tp||T.GRASS,d:d||{}};}
+
+// ── MONSTER SPAWNING ──────────────────────────────────
+function spawnMon(tp,r,c){var m=MT[tp];if(!m)return;G.monsters.push({tp:tp,r:r,c:c,hp:m.hp,mhp:m.hp,alive:true,tick:0,pTick:0,isBoss:false,ang:0,phase2:false});}
+function spawnBoss(tp,r,c){var m=MT[tp];if(!m||G.bossKilled[tp])return;G.monsters.push({tp:tp,r:r,c:c,hp:m.hp,mhp:m.hp,alive:true,tick:0,pTick:0,isBoss:true,ang:0,phase2:false});LOG('!! BOSS APPEARED: '+m.n+' !!');}
+function monAt(r,c){for(var i=0;i<G.monsters.length;i++){var m=G.monsters[i];if(m.alive&&Math.round(m.r)===r&&Math.round(m.c)===c)return m;}return null;}
+
+// ── GAME STATE ────────────────────────────────────────
+var G={};
+function freshG(){
+G={
+zone:'farm',px:10,py:7,
+caveFloor:1,deepFloor:1,hellFloor:1,
+day:1,si:0,hr:6,mn:0,
+gold:500,hp:100,mhp:100,nrg:100,sleep:100,mental:100,
+lv:1,xp:0,xpn:100,baseAtk:8,def:0,
+weapon:'fists',armor:'none',seeds:5,
+inv:[],monsters:[],pets:[],projectiles:[],
+particles:[],ftext:[],hallucGhosts:[],
+activeEffects:{speed:0,defense:0,attack:0,regen:0,torch:0},
+fishing:{on:false,bar:50,zone:40,prog:0,tick:0},
+kills:{},crops:0,fish:0,ores:0,trees:0,herbs:0,
+seasonCrops:[],bossKilled:{},
+animals:[
+{type:'chicken',x:16.5,y:11.5,prodDay:0,prodReady:false},
+{type:'cow',x:17.5,y:11.5,prodDay:0,prodReady:false}
+],
+hearts:{Pierre:0,Emily:0,Harvey:0,Willy:0,Wizard:0,Marnie:0,Linus:0},
+quests:[],qdone:0,frame:0,mtick:0,ptick:0,
+hallucActive:false,hallucTimer:0,minigame:null,
+houseVisitor:null,visitorTimer:0,visitorX:17.5,visitorY:2.5,
+armorCrafted:false,survivedHalluc:false,whackBest:0,
+tool:'hoe',trapDamage:0
+};
+}
+
+// ── INVENTORY ─────────────────────────────────────────
+function iAdd(n,q,sg){var x=null;for(var i=0;i<G.inv.length;i++){if(G.inv[i].n===n){x=G.inv[i];break;}}if(x)x.q+=q;else G.inv.push({n:n,q:q,sg:sg});}
+function iRem(n,q){q=q||1;for(var i=0;i<G.inv.length;i++){if(G.inv[i].n===n){if(G.inv[i].q<q)return false;G.inv[i].q-=q;if(G.inv[i].q<=0)G.inv.splice(i,1);return true;}}return false;}
+function iCnt(n){for(var i=0;i<G.inv.length;i++){if(G.inv[i].n===n)return G.inv[i].q;}return 0;}
+function hasSC(si){return G.seasonCrops.indexOf(si)>=0;}
+function addSC(si){if(!hasSC(si))G.seasonCrops.push(si);}
+
+// ── CANVAS ────────────────────────────────────────────
+var cv=document.getElementById('cv');
+var cx=cv.getContext('2d');
+var nOv=document.getElementById('nOv');
+var ncx=nOv.getContext('2d');
+
+function dr(x,y,w,h,col){cx.fillStyle=col;cx.fillRect(x,y,w,h);}
+function dt(txt,x,y,col,sz){cx.fillStyle=col||'#fff';cx.font=(sz||8)+'px monospace';cx.fillText(txt,x,y);}
+function dc(x,y,r2,col){cx.fillStyle=col;cx.beginPath();cx.arc(x,y,r2,0,Math.PI*2);cx.fill();}
+
+// Draw a block NPC character - fully pixel art, no emoji
+function drawNPCChar(x,y,npcName,sz){
+sz=sz||1;var px=sz*3;
+var info=NPC_INFO[npcName]||{col:'#aaaaaa',hcol:'#775533',bcol:'#446688'};
+// Shadow
+cx.fillStyle='#0003';cx.beginPath();cx.ellipse(x+8*sz,y+26*sz,8*sz,3*sz,0,0,Math.PI*2);cx.fill();
+// Body
+dr(x+4*sz,y+14*sz,10*sz,12*sz,info.bcol);
+// Head
+dc(x+9*sz,y+9*sz,7*sz,info.hcol);
+// Eyes (2 bright dots)
+dr(x+6*sz,y+8*sz,2*sz,2*sz,'#fff');dr(x+10*sz,y+8*sz,2*sz,2*sz,'#fff');
+dr(x+6*sz,y+8*sz,1*sz,1*sz,'#000');dr(x+10*sz,y+8*sz,1*sz,1*sz,'#000');
+// Hair stripe on top
+dr(x+3*sz,y+3*sz,12*sz,3*sz,info.col);
+// Legs
+dr(x+4*sz,y+24*sz,4*sz,5*sz,info.bcol);dr(x+10*sz,y+24*sz,4*sz,5*sz,info.bcol);
+}
+
+// Draw player character with armor color
+function drawPlayerChar(x,y){
+var ar=ARMORS[0];for(var i=0;i<ARMORS.length;i++){if(ARMORS[i].id===G.armor){ar=ARMORS[i];break;}}
+var bc=ar.col;
+// Effect glow
+if(G.activeEffects.speed>0){cx.fillStyle='rgba(0,200,255,.12)';cx.fillRect(x-4,y-4,TW+8,TW+8);}
+if(G.activeEffects.attack>0){cx.fillStyle='rgba(255,50,0,.18)';cx.fillRect(x-4,y-4,TW+8,TW+8);}
+// Halluc distortion
+if(G.hallucActive&&G.frame%20<10){cx.fillStyle='rgba(180,0,255,.08)';cx.fillRect(x-6,y-6,TW+12,TW+12);}
+// Shadow
+cx.fillStyle='#0004';cx.beginPath();cx.ellipse(x+14,y+30,8,3,0,0,Math.PI*2);cx.fill();
+// Body (armor color)
+dr(x+6,y+14,14,14,bc);
+// Chest plate line for reinf+
+if(G.armor==='reinf'||G.armor==='layered'){dr(x+7,y+15,12,2,'#ffffff44');}
+// Head
+dc(x+13,y+10,7,'#ffc898');
+// Hat
+dr(x+5,y+4,16,5,'#3a7020');dr(x+7,y+0,12,5,'#3a7020');
+// Eyes
+dr(x+9,y+8,2,2,'#ffffff');dr(x+14,y+8,2,2,'#ffffff');
+dr(x+9,y+8,1,1,'#000');dr(x+14,y+8,1,1,'#000');
+// Legs
+dr(x+6,y+26,6,5,'#2a4888');dr(x+14,y+26,6,5,'#2a4888');
+// Arms
+dr(x+2,y+14,4,10,'#ffc898');dr(x+20,y+14,4,10,'#ffc898');
+// Weapon indicator (small colored rect on right hand)
+var wp=WEAPONS[G.weapon]||WEAPONS.fists;
+var wc={fists:'#ffc898',stick:'#8B5A2B',stone_sw:'#888',iron_sw:'#aaa',gold_sw:'#FFD700',spear:'#aaa',axe_w:'#cc4400',bow:'#8B5A2B',staff:'#8844ff',hell_blade:'#ff2200',crystal_staff:'#88eeff'}[G.weapon]||'#aaa';
+dr(x+22,y+12,5,8,wc);
+// Weapon label
+dt(wp.n.slice(0,3),x+1,y+13,'#FFD700',6);
+}
+
+// Draw monster block character
+function drawMonChar(m,x,y){
+var mt=MT[m.tp]; if(!mt) return;
+var sz=m.isBoss?1.5:1;
+var bw=Math.floor(20*sz),bh=Math.floor(20*sz),bx=x+Math.floor((TW-bw)/2),by=y+Math.floor((TW-bh)/2);
+// Boss pulse glow
+if(m.isBoss){
+var pulse=0.06+0.04*Math.sin(G.frame/10);
+cx.fillStyle='rgba('+(parseInt(mt.col.slice(1,3),16)||100)+','+(parseInt(mt.col.slice(3,5),16)||0)+','+(parseInt(mt.col.slice(5,7),16)||0)+','+pulse+')';
+cx.fillRect(x-6,y-6,TW+12,TW+12);
+}
+// Shadow
+cx.fillStyle='#0005';cx.beginPath();cx.ellipse(x+16,y+28,10*sz,3,0,0,Math.PI*2);cx.fill();
+// Body shape
+if(mt.body==='circle'){
+dc(x+16,y+16,10*sz,mt.col);
+dc(x+16,y+16,7*sz,mt.bcol);
+} else if(mt.body==='diamond'){
+cx.fillStyle=mt.col;cx.beginPath();cx.moveTo(x+16,y+4);cx.lineTo(x+28,y+16);cx.lineTo(x+16,y+28);cx.lineTo(x+4,y+16);cx.closePath();cx.fill();
+cx.fillStyle=mt.bcol;cx.beginPath();cx.moveTo(x+16,y+9);cx.lineTo(x+23,y+16);cx.lineTo(x+16,y+23);cx.lineTo(x+9,y+16);cx.closePath();cx.fill();
+} else {
+dr(bx,by,bw,bh,mt.col);
+dr(bx+2,by+2,bw-4,bh-4,mt.bcol);
+}
+// Eyes
+dr(x+10,y+12,3,3,'#fff');dr(x+17,y+12,3,3,'#fff');
+dr(x+11,y+12,2,2,'#000');dr(x+18,y+12,2,2,'#000');
+// Boss crown
+if(m.isBoss){
+dr(x+8,y+2,16,4,'#FFD700');
+dr(x+8,y+0,3,4,'#FFD700');dr(x+14,y+0,3,4,'#FFD700');dr(x+20,y+0,3,4,'#FFD700');
+}
+// Phase2 indicator
+if(m.phase2){dr(x+2,y+2,4,4,'#ff4400');}
+// HP bar
+var pct=m.hp/m.mhp;
+dr(x+2,y+1,28,3,'#400');
+cx.fillStyle=pct>.5?'#0c0':pct>.25?'#cc0':'#c00';cx.fillRect(x+2,y+1,28*pct,3);
+// Name label
+dt(mt.n.slice(0,7),x+1,y+TW-1,'#fff',6);
+}
+
+function drawTile(r,c,tile){
+var x=c*TW, y=r*TW, tt=tile.t, td=tile.d||{};
+var sc=SBG[SEASONS[G.si]];
+var isH=G.zone==='hell', isC=G.zone==='cave';
+// Base fill
+dr(x,y,TW,TW, isH?'#1a0000':isC?'#0d0c18':sc);
+
+switch(tt){
+case T.GRASS:
+dr(x,y,TW,TW,sc);
+if((r*7+c*3)%5===0){cx.fillStyle='#00000018';cx.fillRect(x+5,y+10,2,8);}
+if((r*3+c*11)%9===0){cx.fillStyle='#00000010';cx.fillRect(x+20,y+18,2,6);}
+break;
+case T.TILLED:
+dr(x+1,y+1,TW-2,TW-2,td.w?'#2d4a1a':'#5e2e10');
+cx.strokeStyle='#00000025';cx.lineWidth=1;
+for(var li=1;li<4;li++){cx.beginPath();cx.moveTo(x+1,y+li*8);cx.lineTo(x+TW-1,y+li*8);cx.stroke();}
+if(td.w){cx.fillStyle='#44aaff18';cx.fillRect(x+1,y+1,TW-2,TW-2);}
+break;
+case T.GROWING:{
+dr(x+1,y+1,TW-2,TW-2,td.w?'#1e3a10':'#4a2810');
+var p=Math.min((td.days||0)/GRD[SEASONS[G.si]],.99),h2=5+p*14;
+cx.strokeStyle='#55aa22';cx.lineWidth=2;cx.beginPath();cx.moveTo(x+16,y+24);cx.lineTo(x+16,y+24-h2);cx.stroke();
+if(p>.3){cx.fillStyle='#66cc33';cx.beginPath();cx.ellipse(x+20,y+24-h2*.6,4,2.5,.5,0,Math.PI*2);cx.fill();}
+break;}
+case T.GROWN:{
+dr(x+1,y+1,TW-2,TW-2,'#1e3a10');
+var cg2=CROPD[SEASONS[G.si]].col;
+cx.strokeStyle='#55aa22';cx.lineWidth=2;cx.beginPath();cx.moveTo(x+16,y+26);cx.lineTo(x+16,y+8);cx.stroke();
+dc(x+16,y+8,7,cg2);cx.fillStyle='#ffffff88';dc(x+14,y+7,3,'#ffffff88');
+if(G.frame%60<14)dt('*',x+22,y+6,'#FFD700',10);
+break;}
+case T.TREE:{
+dr(x+12,y+18,8,14,'#5a3010');
+var fc={Spring:'#228B22',Summer:'#1a7800',Fall:'#cc5511',Winter:'#99b8cc'}[SEASONS[G.si]];
+dc(x+16,y+13,12,fc);cx.fillStyle=fc+'bb';dc(x+9,y+17,8,fc+'bb');dc(x+23,y+17,8,fc+'bb');
+break;}
+case T.STUMP: dr(x+8,y+12,16,14,'#7a4820');dr(x+10,y+14,12,10,'#5a3010');break;
+case T.ROCK:
+cx.fillStyle='#666';cx.beginPath();cx.ellipse(x+16,y+18,13,9,0,0,Math.PI*2);cx.fill();
+cx.fillStyle='#999';cx.beginPath();cx.ellipse(x+12,y+14,5,4,-.3,0,Math.PI*2);cx.fill();
+break;
+case T.BAMBOO: dr(x+13,y+2,6,28,'#6aaa22');dr(x+14,y+2,4,28,'#88cc33');break;
+case T.HERB:{
+dr(x,y,TW,TW,sc);
+var hi=HERBS[td.ht]||HERBS.peaceroot;
+dr(x+10,y+18,12,4,'#44aa22');dr(x+12,y+12,8,8,'#66cc44');
+dt(hi.n.slice(0,3),x+2,y+28,'#88ff44',7);
+break;}
+case T.FLOWER:
+dr(x,y,TW,TW,sc);dc(x+16,y+14,6,'#ff88aa');dc(x+16,y+14,3,'#ffff88');dr(x+15,y+18,2,10,'#44aa22');break;
+case T.MUSH:
+dr(x,y,TW,TW,isC?'#1e1830':sc);cx.fillStyle=isC?'#88ddaa':'#cc4422';cx.beginPath();cx.arc(x+16,y+14,10,Math.PI,0);cx.fill();dr(x+13,y+14,6,12,'#eeeecc');break;
+case T.WATER:
+dr(x,y,TW,TW,'#1a55cc');cx.fillStyle='#3399ff33';cx.fillRect(x+2,y+6+Math.sin(G.frame/40+c)*.8,TW-4,8);break;
+case T.SAND: dr(x,y,TW,TW,'#d4b06a');break;
+case T.SNOW: dr(x,y,TW,TW,'#e8f0ff');dr(x+4,y+8,TW-8,TW-16,'#d0e0f8');break;
+case T.POND: case T.FISHSPOT:
+dr(x,y,TW,TW,'#1a55cc');cx.fillStyle='#3399ff33';cx.fillRect(x+2,y+6+Math.sin(G.frame/40+c)*.8,TW-4,8);
+if(tt===T.FISHSPOT){dr(x+12,y+14,8,6,'#ff8800');dt('FISH',x+4,y+22,'#88ddff',7);}
+break;
+case T.PATH: dr(x,y,TW,TW,'#c4a06a');dr(x+3,y+3,7,7,'#b09058');break;
+case T.ROAD: dr(x,y,TW,TW,'#a0896a');cx.strokeStyle='#88704a';cx.lineWidth=1;cx.strokeRect(x,y,TW,TW);break;
+case T.FENCE:
+dr(x+3,y+3,TW-6,TW-6,'#7a5210');
+dr(x,y,TW,3,'#aa7722');dr(x,y+TW-3,TW,3,'#aa7722');
+dr(x,y,3,TW,'#aa7722');dr(x+TW-3,y,3,TW,'#aa7722');break;
+case T.HOUSE:
+if(r===1&&c===16){
+// House body
+dr(x-TW,y,TW*3,TW*3,'#e0c898');
+// Roof
+cx.fillStyle='#8B2020';cx.beginPath();cx.moveTo(x-TW-4,y+TW*.5);cx.lineTo(x+TW*.5,y-12);cx.lineTo(x+TW*2+4,y+TW*.5);cx.closePath();cx.fill();
+// Door
+dr(x+4,y+TW+4,14,22,'#5a2a10');
+// Windows
+dr(x-TW+8,y+6,12,10,'#c8e8ff');dr(x+TW+4,y+6,12,10,'#c8e8ff');
+// Chimney smoke (animated)
+var t2=G.frame/60;cx.fillStyle='#cccccc55';
+for(var si2=0;si2<3;si2++){var o=(t2*.5+si2*.4)%1;dc(x+TW+4,y-8-o*18,2+o*4,'#cccccc55');}
+}else{dr(x,y,TW,TW,'#e0c898');}
+break;
+case T.BED:
+dr(x,y,TW,TW,'#e0c898');dr(x+4,y+4,24,20,'#8844aa');dr(x+6,y+6,8,6,'#fff');dr(x+16,y+6,8,6,'#fff');
+dr(x+4,y+20,24,4,'#aa6688');dt('BED',x+9,y+22,'#ccc',8);break;
+case T.BARN:
+if(r===10&&c===15){
+dr(x,y,TW*3,TW*3,'#cc4400');dr(x+4,y+2,TW*3-8,6,'#aa3300');
+dr(x+TW,y+TW+4,16,22,'#5a2a10');dt('BARN',x+8,y+22,'#ffcc88',8);
+}else{dr(x,y,TW,TW,'#cc4400');}break;
+case T.SHOPB:
+if(r===1&&c===1){
+dr(x,y,TW*5,TW*4,'#d8c880');dr(x,y,TW*5,TW,'#aa3300');
+dt("PIERRE'S",x+6,y+16,'#fff',8);dr(x+TW*2,y+TW*2+4,14,22,'#5a2a10');
+}else{dr(x,y,TW,TW,'#d8c880');}break;
+case T.NPC:{
+dr(x,y,TW,TW,sc);
+drawNPCChar(x,y,td.npc,1);
+dt((td.npc||'???').slice(0,4),x+1,y+30,'#FFD700',7);
+// Quest marker
+var hasQ2=false;for(var qi2=0;qi2<G.quests.length;qi2++){if(G.quests[qi2].npc===td.npc&&G.quests[qi2].done&&!G.quests[qi2].claimed){hasQ2=true;break;}}
+if(hasQ2){dr(x+22,y+2,8,8,'#FFD700');dt('!',x+24,y+10,'#000',8);}
+break;}
+case T.WELL:
+cx.fillStyle='#888';cx.beginPath();cx.arc(x+16,y+16,12,0,Math.PI*2);cx.fill();
+dc(x+16,y+16,5,'#003399');dt('WELL',x+3,y+28,'#aaa',7);break;
+case T.SIGN:
+dr(x,y,TW,TW,sc);dr(x+8,y+4,16,14,'#8B5A2B');dr(x+14,y+16,4,12,'#8B5A2B');dt('i',x+14,y+14,'#fff',10);break;
+case T.CAVE_ENT:
+dr(x,y,TW,TW,sc);
+cx.fillStyle='#111';cx.beginPath();cx.arc(x+16,y+14,12,Math.PI,0);cx.fill();cx.fillRect(x+4,y+14,24,18);
+dr(x+2,y+12,4,20,'#6a4400');dr(x+26,y+12,4,20,'#6a4400');dt('CAVE',x+4,y+22,'#aa8844',7);break;
+case T.HPORT:{
+dr(x,y,TW,TW,'#330011');
+if(td.locked){dr(x+6,y+4,20,24,'#660022');dt('LOCK',x+5,y+20,'#aa0033',7);}
+else{var t3=G.frame/30;cx.fillStyle='rgba('+(180+Math.floor(50*Math.sin(t3)))+',0,'+(50+Math.floor(30*Math.cos(t3)))+',.9)';cx.fillRect(x+4,y+2,24,28);dt('HELL',x+5,y+20,'#ff0',8);}
+break;}
+case T.CW: dr(x,y,TW,TW,'#15101f');dr(x+2,y+2,TW-4,TW-4,'#1e1530');break;
+case T.CF: dr(x,y,TW,TW,'#1e1830');cx.strokeStyle='#302448';cx.lineWidth=.5;cx.strokeRect(x,y,TW,TW);break;
+case T.HW: dr(x,y,TW,TW,'#1a0000');dr(x+2,y+2,TW-4,TW-4,'#2a0010');break;
+case T.HF: dr(x,y,TW,TW,'#2a0808');cx.strokeStyle='#660000';cx.lineWidth=.5;cx.strokeRect(x,y,TW,TW);break;
+case T.LAVA:{
+var rv=180+Math.floor(40*Math.sin(G.frame/20+c));
+var gv=30+Math.floor(15*Math.sin(G.frame/15+r));
+dr(x,y,TW,TW,'rgb('+rv+','+gv+',0)');break;}
+case T.ORE:{
+dr(x,y,TW,TW,'#1e1830');
+var oc={coal:'#555',iron:'#cc9966',gold:'#FFD700',ruby:'#ff3333',diamond:'#88eeff'}[td.tp||'coal'];
+dc(x+16,y+16,9,oc);cx.fillStyle='#fff5';dc(x+12,y+12,3,'#fff5');
+dt({coal:'CO',iron:'FE',gold:'AU',ruby:'RU',diamond:'DI'}[td.tp||'coal'],x+10,y+22,'#000',8);
+break;}
+case T.CRYSTAL:
+dr(x,y,TW,TW,'#1e1830');
+dr(x+12,y+4,8,24,'#88eeff88');dr(x+10,y+8,12,16,'#aaeeff');
+cx.fillStyle='#88eeff';cx.beginPath();cx.moveTo(x+16,y+2);cx.lineTo(x+22,y+10);cx.lineTo(x+10,y+10);cx.closePath();cx.fill();
+dt('CRY',x+8,y+26,'#88eeff',7);break;
+case T.CBOSS:
+dr(x,y,TW,TW,'#1e1830');
+// Glowing boss spawn marker
+var pulse2=Math.abs(Math.sin(G.frame/15));
+cx.fillStyle='rgba(255,50,0,'+(.15+.1*pulse2)+')';cx.fillRect(x,y,TW,TW);
+dr(x+12,y+12,8,8,'#ff4400');dt('BOSS',x+6,y+10,'#ff4400',6);break;
+case T.CWATER:
+dr(x,y,TW,TW,'#0a2040');cx.fillStyle='#1144aaaa';cx.fillRect(x+2,y+4+Math.floor(Math.sin(G.frame/30+c)*2),TW-4,10);dt('~',x+10,y+22,'#4488ff',12);break;
+case T.TRAP:
+dr(x,y,TW,TW,'#1e1830');
+if(!td.triggered){
+dr(x+6,y+6,20,20,'#884400');dr(x+14,y+14,4,4,'#cc4400');dt('!',x+13,y+22,'#ff4400',10);
+}else{dr(x+4,y+4,24,24,'#330000');}
+break;
+case T.LADD:
+dr(x,y,TW,TW,G.zone==='hell'?'#2a0808':'#1e1830');
+dr(x+8,y+3,4,26,'#8B5A14');dr(x+20,y+3,4,26,'#8B5A14');
+for(var li2=0;li2<5;li2++)dr(x+8,y+5+li2*5,16,2,'#8B5A14');
+dt(td.dir==='down'?'v':'^',x+14,y+26,'#FFD700',12);break;
+case T.CHEST:
+dr(x,y,TW,TW,G.zone==='hell'?'#2a0808':'#1e1830');
+cx.fillStyle=td.open?(td.rare?'#4a0a0a':'#4a2a0a'):(td.rare?'#cc2222':'#cc7a22');
+cx.fillRect(x+4,y+8,24,18);
+if(!td.open){dr(x+13,y+14,6,5,'#FFD700');}
+if(td.rare&&!td.open){dt('*',x+5,y+10,'#FFD700',10);}
+break;
+default: dr(x,y,TW,TW,sc);
+}
+}
+
+// ── DRAW ANIMALS ──────────────────────────────────────
+function drawAnimals(){
+if(G.zone!=='farm')return;
+for(var i=0;i<G.animals.length;i++){
+var a=G.animals[i],ai=ANIMALS[a.type];if(!ai)continue;
+var x=Math.floor(a.x*TW)-10,y=Math.floor(a.y*TW)-6;
+// Body
+cx.fillStyle=ai.col;cx.beginPath();cx.ellipse(x+10,y+8,10,6,0,0,Math.PI*2);cx.fill();
+// Head
+dc(x+18,y+5,5,ai.col);
+// Ear
+dr(x+19,y+0,4,5,ai.col);
+dt(ai.n.slice(0,3),x-4,y+18,'#FFD700',7);
+if(a.prodReady){dr(x+14,y-10,12,8,'#225500');dt(ai.pn.slice(0,3),x+15,y-2,'#aaffaa',6);}
+}
+}
+
+// ── DRAW PETS ─────────────────────────────────────────
+function drawPets(){
+for(var i=0;i<G.pets.length;i++){
+var p=G.pets[i];if(!p.alive)continue;
+var pi=PETS[p.type];if(!pi)continue;
+var x=Math.floor(p.x*TW)-6,y=Math.floor(p.y*TW)-6;
+cx.fillStyle=pi.col;cx.beginPath();cx.arc(x+8,y+8,8,0,Math.PI*2);cx.fill();
+dc(x+14,y+4,4,pi.col);
+dr(x+6,y+13,4,8,pi.col);dr(x+12,y+13,4,8,pi.col);
+dt(pi.n.slice(0,3),x-3,y+24,'#FFD700',7);
+// HP bar
+dr(x-4,y-8,24,3,'#400');cx.fillStyle='#0c0';cx.fillRect(x-4,y-8,24*(p.hp/p.mhp),3);
+}
+}
+
+// ── DRAW HOUSE VISITOR ────────────────────────────────
+function drawHouseVisitor(){
+if(!G.houseVisitor||G.zone!=='farm')return;
+// Visitor stands inside house doorway area
+var vx=Math.floor(G.visitorX*TW),vy=Math.floor(G.visitorY*TW);
+drawNPCChar(vx,vy,G.houseVisitor,1);
+// Speech bubble
+dr(vx-2,vy-22,60,16,'#FFD700');dt(G.houseVisitor+' visits!',vx,vy-9,'#000',7);
+dt('Talk(Space)',vx,vy-2,'#553300',6);
+}
+
+// ── DRAW PROJECTILES ──────────────────────────────────
+function drawProjs(){
+for(var i=0;i<G.projectiles.length;i++){
+var p=G.projectiles[i];if(!p.alive)continue;
+var px=Math.floor(p.x*TW)+16,py=Math.floor(p.y*TW)+16;
+cx.fillStyle=p.hell?'#ff0044':p.boss?'#ff8800':'#ff6600';
+cx.beginPath();cx.arc(px,py,5,0,Math.PI*2);cx.fill();
+if(p.slime){cx.fillStyle='#44ff44aa';cx.beginPath();cx.arc(px,py,7,0,Math.PI*2);cx.fill();}
+if(p.crystal){cx.fillStyle='#88eeff';cx.beginPath();cx.arc(px,py,4,0,Math.PI*2);cx.fill();}
+}
+}
+
+// ── DRAW HALLUCINATION GHOSTS ─────────────────────────
+function drawHalluc(){
+if(!G.hallucActive)return;
+for(var i=G.hallucGhosts.length-1;i>=0;i--){
+var h=G.hallucGhosts[i],age=G.frame-h.born,al=Math.max(0,.7-age/120);
+if(al<=0){G.hallucGhosts.splice(i,1);continue;}
+cx.save();cx.globalAlpha=al;
+// Draw ghost as distorted NPC
+cx.fillStyle='#aa00ff';cx.beginPath();cx.arc(h.x*TW+12,h.y*TW+12,12,0,Math.PI*2);cx.fill();
+cx.fillStyle='#cc88ff';cx.beginPath();cx.arc(h.x*TW+12,h.y*TW+8,6,0,Math.PI*2);cx.fill();
+dr(h.x*TW+8,h.y*TW+6,3,3,'#fff');dr(h.x*TW+13,h.y*TW+6,3,3,'#fff');
+cx.restore();
+h.x+=h.vx;h.y+=h.vy;
+}
+}
+
+// ── DRAW FOG OF WAR ───────────────────────────────────
+function drawFog(){
+if(G.zone!=='cave'&&G.zone!=='hell')return;
+var range=G.activeEffects.torch>0?6:4;
+for(var r=0;r<VH;r++)for(var c=0;c<VW;c++){
+var d=Math.max(Math.abs(r-G.py),Math.abs(c-G.px));
+if(d>range){cx.fillStyle='rgba(0,0,0,'+Math.min(.97,(d-range)*.3)+')';cx.fillRect(c*TW,r*TW,TW,TW);}
+}
+}
+
+// ── DRAW FISHING BAR ──────────────────────────────────
+function drawFishBar(){
+if(!G.fishing.on)return;
+var bx=G.px*TW+38;if(bx>590)bx=G.px*TW-62;
+var by=G.py*TW-90;if(by<10)by=10;
+dr(bx,by,28,120,'#000c');cx.strokeStyle='#8B6914';cx.lineWidth=2;cx.strokeRect(bx,by,28,120);
+dr(bx+2,by+G.fishing.zone,24,24,'#00cc44');
+dr(bx+3,by+G.fishing.bar,22,10,'#3388ff');
+dr(bx,by+122,28*(G.fishing.prog/100),6,'#FFD700');
+cx.strokeStyle='#FFD70088';cx.strokeRect(bx,by+122,28,6);
+dt('FISH',bx,by-5,'#fff',7);
+}
+
+// ── DRAW NIGHT OVERLAY ────────────────────────────────
+function drawNight(){
+ncx.clearRect(0,0,640,448);
+var h2=G.hr+(G.mn/60),alpha=0;
+if(h2>=20) alpha=Math.min(.8,(h2-20)/2*.8);
+else if(h2<6) alpha=Math.max(0,.8-(h2/6)*.8);
+if(alpha<=0)return;
+ncx.fillStyle='rgba(0,0,20,'+alpha+')';ncx.fillRect(0,0,640,448);
+if(alpha>.3){
+var stars=[[30,10],[80,5],[150,15],[250,8],[400,12],[500,6],[580,20],[100,3],[320,4],[440,18],[200,25],[350,30]];
+for(var si2=0;si2<stars.length;si2++){
+var tw2=Math.sin(G.frame/40+si2)*.5+.5;
+ncx.fillStyle='rgba(255,255,200,'+(tw2*alpha)+')';
+ncx.fillRect(stars[si2][0],stars[si2][1],1+Math.floor(tw2),1+Math.floor(tw2));
+}
+}
+}
+
+// ── DRAW MINIGAME OVERLAYS ────────────────────────────
+function drawMinigame(){
+var mg=G.minigame;if(!mg)return;
+if(mg.type==='whack'){
+cx.fillStyle='rgba(0,0,0,.82)';cx.fillRect(0,0,640,448);
+dr(120,55,400,338,'#1a0d00');cx.strokeStyle='#FFD700';cx.lineWidth=3;cx.strokeRect(120,55,400,338);
+dt('WHACK-A-MOLE',155,90,'#FFD700',12);
+dt('Score:'+mg.score+' Time:'+Math.max(0,Math.ceil((mg.endTime-Date.now())/1000))+'s',170,112,'#fff',9);
+for(var i=0;i<9;i++){
+var hx=150+(i%3)*112,hy=130+Math.floor(i/3)*72;
+// Hole
+cx.fillStyle='#4a2a00';cx.beginPath();cx.ellipse(hx+22,hy+24,22,14,0,0,Math.PI*2);cx.fill();
+cx.fillStyle='#2a1000';cx.beginPath();cx.ellipse(hx+22,hy+22,18,10,0,0,Math.PI*2);cx.fill();
+// Mole/demon
+if(mg.active===i){
+var mc2=mg.moleT==='demon'?'#880000':'#4a3000';
+dc(hx+22,hy+14,12,mc2);
+dr(hx+16,hy+11,4,4,'#fff');dr(hx+24,hy+11,4,4,'#fff');
+dr(hx+17,hy+11,2,2,'#000');dr(hx+25,hy+11,2,2,'#000');
+dt(mg.moleT==='demon'?'DMN':'MOL',hx+9,hy+30,'#fff',8);
+}
+}
+dt('Click mole=1pt Click demon=3pts',145,358,'#888',8);
+} else if(mg.type==='dice'){
+cx.fillStyle='rgba(0,0,0,.82)';cx.fillRect(0,0,640,448);
+dr(145,88,350,272,'#0a0800');cx.strokeStyle='#FFD700';cx.lineWidth=3;cx.strokeRect(145,88,350,272);
+dt('DICE ROLL',210,122,'#FFD700',12);
+dt('Bet:'+mg.bet+'g Gold:'+G.gold+'g',170,145,'#fff',9);
+if(mg.rolled){
+// Draw dice as blocks
+dr(210,162,72,72,'#333');dr(340,162,72,72,'#333');
+dt(''+mg.pd,225,218,'#FFD700',36);dt(''+mg.hd,355,218,'#FFD700',36);
+var col2=mg.pd>mg.hd?'#0f0':mg.pd<mg.hd?'#f00':'#ff0';
+dt(mg.pd>mg.hd?'WIN! +'+mg.bet+'g':mg.pd<mg.hd?'LOSE!':'DRAW!',195,288,col2,12);
+dt('R=roll again ESC=exit',182,336,'#888',9);
+}else{
+dr(210,162,72,72,'#333');dr(340,162,72,72,'#333');
+dt('?',225,218,'#FFD700',36);dt('?',355,218,'#FFD700',36);
+dt('Press R to roll!',208,312,'#aaa',9);
+}
+}
+}
+
+// ── MAIN RENDER ───────────────────────────────────────
+function render(){
+cx.clearRect(0,0,640,448);
+// Hallucination color wash
+if(G.hallucActive){
+var t5=G.frame/30;
+cx.fillStyle='rgba('+(80+Math.floor(40*Math.sin(t5)))+',0,'+(120+Math.floor(40*Math.cos(t5*.7)))+',.1)';
+cx.fillRect(0,0,640,448);
+}
+for(var r2=0;r2<VH;r2++)for(var c2=0;c2<VW;c2++){var tile=getTile(r2,c2);if(tile)drawTile(r2,c2,tile);}
+if(G.zone==='farm'){drawAnimals();drawHouseVisitor();}
+if(G.zone==='cave'||G.zone==='hell'){
+for(var mi=0;mi<G.monsters.length;mi++){var m2=G.monsters[mi];if(!m2.alive)continue;drawMonChar(m2,m2.c*TW,m2.r*TW);}
+drawFog();
+}
+drawPets();drawProjs();drawHalluc();
+drawPlayerChar(G.px*TW+2,G.py*TW);
+// Particles
+for(var pi2=G.particles.length-1;pi2>=0;pi2--){
+var pp=G.particles[pi2];
+cx.save();cx.globalAlpha=pp.l/pp.ml;dr(pp.x,pp.y,4,4,pp.col||'#FFD700');cx.restore();
+pp.x+=pp.vx;pp.y+=pp.vy;pp.l--;
+if(pp.l<=0)G.particles.splice(pi2,1);
+}
+// Floating text
+for(var fi=G.ftext.length-1;fi>=0;fi--){
+var ft2=G.ftext[fi];
+cx.save();cx.globalAlpha=ft2.l/ft2.ml;dt(ft2.t,ft2.x,ft2.y,ft2.c||'#FFD700',7);cx.restore();
+ft2.y-=.6;ft2.l--;
+if(ft2.l<=0)G.ftext.splice(fi,1);
+}
+if(G.fishing.on)drawFishBar();
+if(G.minigame)drawMinigame();
+// Zone label
+var zl={farm:'Farm',village:'Village',cave:'Mine Fl.'+G.caveFloor,hell:'Hell Fl.'+G.hellFloor}[G.zone]||G.zone;
+dt(zl,6,12,'#FFD70099',9);
+// Active effects bar
+var effs=['speed','defense','attack','regen','torch'],ex=0;
+for(var ei=0;ei<effs.length;ei++){if(G.activeEffects[effs[ei]]>0){dt(effs[ei].slice(0,3).toUpperCase(),6+ex*28,26,'#FFD700',8);ex++;}}
+drawNight();
+}
+
+// ── HELPERS ───────────────────────────────────────────
+function ptcl(x,y,col){G.particles.push({x:x,y:y,col:col||'#FFD700',vx:(Math.random()-.5)*2.5,vy:-2-Math.random()*2,l:22,ml:22});}
+function ftext(x,y,t2,c){G.ftext.push({x:x,y:y,t:t2,c:c||'#FFD700',l:36,ml:36});}
+function LOG(msg){var el=document.getElementById('log');if(el)el.textContent=msg;}
+function getAtk(){var w=WEAPONS[G.weapon]||WEAPONS.fists,a=G.baseAtk+G.lv*3+w.atk;if(G.activeEffects.attack>0)a=Math.floor(a*1.8);return a;}
+function getDef(){var ar=ARMORS[0];for(var i=0;i<ARMORS.length;i++){if(ARMORS[i].id===G.armor){ar=ARMORS[i];break;}}var d=ar.def+G.def;if(G.activeEffects.defense>0)d=Math.floor(d*1.5);return d;}
+function addXP(n){
+G.xp+=n;
+while(G.xp>=G.xpn){
+G.xp-=G.xpn;G.lv++;G.xpn=Math.floor(G.xpn*1.6);G.mhp+=15;G.hp=G.mhp;G.baseAtk+=2;
+ftext(G.px*TW-10,G.py*TW-30,'LEVEL UP! Lv'+G.lv,'#FFD700');
+LOG('LEVEL UP! Lv'+G.lv+' HP+15 ATK+2');
+}
+}
+
+// ── TOOL SELECT ───────────────────────────────────────
+function ST(t2){
+G.tool=t2;
+var btns=document.querySelectorAll('.tb');for(var i=0;i<btns.length;i++)btns[i].classList.remove('act');
+var b=document.getElementById('t-'+t2);if(b)b.classList.add('act');
+}
+
+// ── USE TOOL ──────────────────────────────────────────
+function useTool(r,c){
+if(G.minigame)return;
+if(G.nrg<=0){LOG('Too tired! Press SLEEP to rest.');return;}
+var tile=getTile(r,c),tt=tile?tile.t:T.GRASS,td=tile?(tile.d||{}):{};
+var tx=c*TW,ty=r*TW;
+
+// ── VISITOR INTERACTION ──
+if(G.houseVisitor&&G.zone==='farm'&&r>=1&&r<=3&&c>=16&&c<=19){
+openVisitorModal();return;
+}
+
+// ── CAVE / HELL ──
+if(G.zone==='cave'||G.zone==='hell'){
+var m=monAt(r,c);
+if(m&&G.tool==='sword'){combat(m,r,c);return;}
+if(tt===T.ORE&&G.tool==='pick'){
+var ores={coal:{g:15,name:'Coal'},iron:{g:40,name:'Iron Ore'},gold:{g:100,name:'Gold Ore'},ruby:{g:200,name:'Ruby'},diamond:{g:500,name:'Diamond'}};
+var ore=ores[td.tp||'coal'];
+iAdd(ore.name,1,ore.g);ptcl(tx,ty,'#FFD700');ftext(tx,ty-10,'+'+ore.name);
+setTile(r,c,G.zone==='cave'?T.CF:T.HF,{});G.nrg-=8;G.ores++;addXP(10);LOG('Mined '+ore.name+'!');
+}else if(tt===T.CRYSTAL&&G.tool==='pick'){
+iAdd('Crystal',1,90);ptcl(tx,ty,'#88eeff');ftext(tx,ty-10,'+Crystal','#88eeff');
+setTile(r,c,T.CF,{});G.nrg-=10;addXP(15);LOG('Mined Crystal!');
+}else if(tt===T.HERB){pickHerb(r,c,tile);}
+else if(tt===T.TRAP&&!td.triggered){
+td.triggered=true;var tdmg=10+G.caveFloor*3;G.hp=Math.max(0,G.hp-tdmg);
+ftext(tx,ty-10,'TRAP! -'+tdmg,'#ff4400');LOG('Stepped on a trap! -'+tdmg+' HP');
+if(G.hp<=0)playerKO();UI();
+}else if(tt===T.CWATER){LOG('Underground water. Too cold to swim!');}
+else if(tt===T.LADD){
+if(td.dir==='down'){
+if(G.zone==='cave'){G.caveFloor++;if(G.caveFloor>G.deepFloor)G.deepFloor=G.caveFloor;MAPS.cave=buildCave(G.caveFloor);}
+else{G.hellFloor++;MAPS.hell=buildHell(G.hellFloor);}
+respawn();LOG('Descended to floor '+(G.zone==='cave'?G.caveFloor:G.hellFloor)+'!');
+}else{
+if(G.zone==='cave'){if(G.caveFloor>1){G.caveFloor--;MAPS.cave=buildCave(G.caveFloor);}else{G.zone='farm';G.px=10;G.py=11;}}
+else{if(G.hellFloor>1){G.hellFloor--;MAPS.hell=buildHell(G.hellFloor);}else{G.zone='farm';G.px=7;G.py=6;}}
+LOG('Went up!');
+}
+}else if(tt===T.CHEST&&!td.open){openChest(r,c,tile);}
+else if(tt===T.CBOSS){LOG('The boss lurks here... use sword!');}
+else if(!m){LOG('pickaxe=ore sword=fight click ladder=move floor');}
+UI();chkQ();render();return;
+}
+
+// ── VILLAGE ──
+if(G.zone==='village'){
+if(tt===T.SHOPB){openShop();return;}
+if(tt===T.NPC){openNPCDialog(td.npc);return;}
+if(tt===T.WELL){G.nrg=Math.min(100,G.nrg+20);LOG('+20 Energy from well!');UI();return;}
+if(tt===T.HERB){pickHerb(r,c,tile);return;}
+return;
+}
+
+// ── FARM ──
+if(tt===T.CAVE_ENT){G.zone='cave';MAPS.cave=buildCave(G.caveFloor);respawn();LOG('Entered the mine! pickaxe=ore sword=fight');UI();render();return;}
+if(tt===T.HPORT){
+if(td.locked){LOG('Hell portal locked! Defeat the Cave Dragon boss first.');return;}
+G.zone='hell';MAPS.hell=buildHell(G.hellFloor);respawn();LOG('Entered Hell! Survive the demons!');UI();render();return;
+}
+if(tt===T.BED){sleepNow();return;}
+if(tt===T.SIGN){LOG(td.msg||'...');return;}
+if(tt===T.NPC){openNPCDialog(td.npc);return;}
+if(tt===T.SHOPB){openShop();return;}
+if(tt===T.BARN){openAnimals();return;}
+if(tt===T.HERB){pickHerb(r,c,tile);return;}
+if(tt===T.FLOWER){iAdd('Flower',1,20);setTile(r,c,T.GRASS,{});ptcl(tx,ty,'#ff88aa');LOG('Picked Flower!');UI();render();return;}
+if(tt===T.MUSH){iAdd('Mushroom',1,30);setTile(r,c,T.GRASS,{});ptcl(tx,ty,'#cc4422');LOG('Picked Mushroom!');UI();render();return;}
+if(tt===T.BAMBOO&&G.tool==='axe'){iAdd('Bamboo',3,6);setTile(r,c,T.GRASS,{});ptcl(tx,ty,'#6aaa22');G.nrg-=3;LOG('+3 Bamboo!');UI();render();return;}
+
+switch(G.tool){
+case 'hoe':
+if(tt===T.GRASS||tt===T.SNOW){setTile(r,c,T.TILLED,{w:false,days:0});G.nrg-=5;ptcl(tx,ty,'#c8a060');LOG('Tilled!');}
+else LOG('Hoe on grass only.');break;
+case 'axe':
+if(tt===T.TREE){setTile(r,c,T.STUMP,{});iAdd('Wood',2,8);ptcl(tx,ty,'#8B5A2B');G.nrg-=8;G.trees++;addXP(5);LOG('+2 Wood!');}
+else if(tt===T.STUMP){setTile(r,c,T.GRASS,{});iAdd('Wood',1,8);G.nrg-=5;LOG('Cleared stump +1 Wood');}
+else LOG('Nothing to chop here.');break;
+case 'pick':
+if(tt===T.ROCK){setTile(r,c,T.GRASS,{});iAdd('Stone',2,5);ptcl(tx,ty,'#999');G.nrg-=10;G.gold+=5;addXP(5);LOG('+2 Stone +5g!');}
+else LOG('Use mine tool in cave on ore nodes.');break;
+case 'seed':
+if(tt===T.TILLED){
+if(iCnt('Seeds')>0)iRem('Seeds',1);else if(G.seeds>0)G.seeds--;else{LOG('No seeds! Buy from shop.');break;}
+setTile(r,c,T.GROWING,{w:false,days:0});G.nrg-=3;ptcl(tx,ty,'#55aa22');LOG('Planted a seed!');
+}else LOG('Hoe soil first, then plant seeds.');break;
+case 'water':
+if(tt===T.TILLED||tt===T.GROWING){
+var t6=getTile(r,c);if(t6)t6.d.w=true;
+ptcl(tx,ty,'#3388ff');G.nrg-=4;LOG('Watered!');
+}else LOG('Nothing to water here.');break;
+case 'harvest':
+if(tt===T.GROWN){
+var cr=CROPD[SEASONS[G.si]];iAdd(cr.n,1,cr.g);setTile(r,c,T.TILLED,{w:false,days:0});
+G.nrg-=5;G.crops++;addSC(G.si);addXP(15);ptcl(tx,ty,cr.col);ftext(tx,ty-10,'+'+cr.n,'#c8f088');
+LOG('Harvested '+cr.n+'!');
+}else if(tt===T.GROWING)LOG('Crop still growing. Water it and sleep!');
+else LOG('Nothing to harvest here.');break;
+case 'rod':
+if(tt===T.POND||tt===T.FISHSPOT)startFishing();
+else LOG('Stand next to pond or fish spot to fish!');break;
+case 'sword':LOG('No enemies here. Enter the cave!');break;
+case 'pet':
+var pr=[];
+for(var ai2=0;ai2<G.animals.length;ai2++){
+var a2=G.animals[ai2];if(!a2.prodReady)continue;
+var an=ANIMALS[a2.type];iAdd(an.pn,1,an.pv);pr.push(an.pn);a2.prodReady=false;
+}
+if(pr.length)LOG('Collected: '+pr.join(', ')+'!');
+else if(tt===T.BARN)openAnimals();
+else LOG('No products ready. Animals produce over time.');break;
+}
+G.nrg=Math.max(0,G.nrg);UI();chkQ();render();
+}
+
+function pickHerb(r,c,tile){
+var ht=(tile.d&&tile.d.ht)||'peaceroot',hi=HERBS[ht]||HERBS.peaceroot;
+iAdd(hi.n,1,hi.v);ptcl(c*TW,r*TW,'#88ff88');ftext(c*TW,r*TW-10,'+'+hi.n,'#88ff88');
+var walkable=G.zone==='cave'?T.CF:G.zone==='hell'?T.HF:T.GRASS;
+setTile(r,c,walkable,{});G.herbs++;addXP(8);
+if(hi.heal)G.hp=Math.min(G.mhp,G.hp+hi.heal);
+if(hi.mental)G.mental=Math.min(100,G.mental+(hi.mental||0));
+if(hi.nrg)G.nrg=Math.min(100,G.nrg+(hi.nrg||0));
+if(hi.sleep)G.sleep=Math.min(100,G.sleep+(hi.sleep||0));
+if(hi.torch)G.activeEffects.torch=300;
+if(hi.atk)G.activeEffects.attack=200;
+if(hi.def)G.activeEffects.defense=150;
+LOG('Picked '+hi.n+'!'+(hi.heal?' HP+'+hi.heal:'')+(hi.mental?' Mind+'+hi.mental:''));
+UI();chkQ();render();
+}
+
+function respawn(){
+var map=curMap();if(!map)return;
+for(var r=1;r<VH-1;r++)for(var c=0;c<VW-1;c++){
+var tp=map[r][c].t;
+if(tp===T.LADD&&map[r][c].d.dir==='up'){G.px=c;G.py=r;return;}
+if(tp===T.CF||tp===T.HF){G.px=c;G.py=r;return;}
+}
+}
+
+function openChest(r,c,tile){
+tile.d.open=true;var fl=tile.d.fl||1,rare=tile.d.rare;
+var loot;
+if(G.zone==='hell'){
+loot=rare?{n:'Hell Blade',wep:'hell_blade'}:{n:'Ruby',item:200};
+}else{
+var tbl=[
+[{n:'Coal',item:15},{n:'Health Potion',item:150},{n:'Stick',item:20}],
+[{n:'Iron Ore',item:40},{n:'Energy Tonic',item:80},{n:'Stone Sword',wep:'stone_sw'}],
+[{n:'Gold Ore',item:100},{n:'Ruby',item:200},{n:'Iron Sword',wep:'iron_sw'}],
+[{n:'Diamond',item:500},{n:'Crystal',item:90},{n:'Crystal Staff',wep:'crystal_staff'}],
+[{n:'Diamond',item:500},{n:'Gold Sword',wep:'gold_sw'},{n:'Hell Blade',wep:'hell_blade'}]
+];
+var idx=Math.min(Math.floor(fl/4),4);
+loot=rare?tbl[idx][tbl[idx].length-1]:tbl[idx][Math.floor(Math.random()*tbl[idx].length)];
+}
+if(loot.wep){G.weapon=loot.wep;LOG('Found weapon: '+loot.n+'! Equipped.');}
+else{iAdd(loot.n,1,loot.item);LOG('Chest! Got '+(rare?'RARE ':'')+''+loot.n+'!');}
+ftext(c*TW,r*TW-10,(rare?'* ':'')+loot.n,'#FFD700');
+}
+
+// ── COMBAT ────────────────────────────────────────────
+function combat(m,r,c){
+var w=WEAPONS[G.weapon]||WEAPONS.fists,dmg=getAtk(),crit=Math.random()<(.12+G.lv*.005);
+if(crit)dmg=Math.floor(dmg*2);
+if(w.range>1){
+// Ranged: spawn projectile toward target
+var dx=Math.sign(c-G.px)*.3,dy=Math.sign(r-G.py)*.3;
+if(dx===0&&dy===0)dx=.3;
+G.projectiles.push({x:G.px+.5,y:G.py+.5,dx:dx,dy:dy,dmg:dmg,alive:true,timer:80,fromPlayer:true,crystal:G.weapon==='crystal_staff'});
+}else{
+m.hp-=dmg;ptcl(c*TW,r*TW,'#ff4444');ftext(c*TW,r*TW-8,(crit?'CRIT! ':'')+'-'+dmg,crit?'#ff8800':'#ff4444');
+}
+var mt=MT[m.tp];
+if(m.hp<=0){killMon(m,r,c);}
+else{
+// Monster counterattack
+if(w.range<=1){
+var def=getDef(),mdmg=Math.max(1,mt.atk-def);
+if(Math.random()<.6){G.hp=Math.max(0,G.hp-mdmg);ftext(G.px*TW,G.py*TW-10,'-'+mdmg,'#ff2222');}
+}
+// Boss phase transition
+if(m.isBoss&&m.hp<m.mhp*.5&&!m.phase2){
+m.phase2=true;LOG('!! '+mt.n+' ENRAGES - Phase 2!');
+}
+LOG('Hit '+mt.n+' for '+dmg+'!'+(crit?' CRIT!':'')+(G.hp<30?' [LOW HP!]':''));
+if(G.hp<=0)playerKO();
+}
+G.nrg-=6;UI();chkQ();render();
+}
+
+function killMon(m,r,c){
+m.alive=false;var mt=MT[m.tp];
+G.gold+=mt.g;addXP(mt.xp);
+G.kills[m.tp]=(G.kills[m.tp]||0)+1;
+// Item drops
+if(Math.random()<.25)iAdd('Monster Drop',1,5);
+if(Math.random()<.08){iAdd('Health Potion',1,150);ftext(c*TW,r*TW-20,'+Potion','#0f0');}
+// Boss kill
+if(m.isBoss){
+G.bossKilled[m.tp]=true;
+if(m.tp==='cave_dragon'){
+// Unlock hell portal
+if(MAPS.farm&&MAPS.farm[6]&&MAPS.farm[6][5]) MAPS.farm[6][5].d.locked=false;
+LOG('HELL PORTAL UNLOCKED on your farm!');
+}
+iAdd('Boss Trophy',1,500);G.gold+=mt.g*3;
+// Spawn minion wave on death
+if(mt.minion)spawnMinionsAt(mt.minion,r,c,4);
+LOG('BOSS DEFEATED: '+mt.n+'! +'+mt.g+'g +'+mt.xp+'xp');
+}else{
+LOG('Defeated '+mt.n+'! +'+mt.g+'g +'+mt.xp+'xp');
+}
+ptcl(c*TW,r*TW,'#FFD700');ftext(c*TW,r*TW-16,'+'+mt.g+'g','#FFD700');
+// Remove dead monsters
+var alive=[];for(var i=0;i<G.monsters.length;i++){if(G.monsters[i].alive)alive.push(G.monsters[i]);}
+G.monsters=alive;
+}
+
+function spawnMinionsAt(type,r,c,count){
+var map=curMap();if(!map)return;
+for(var i=0;i<count;i++){
+var nr=r+(i<2?-1:1),nc=c+(i%2===0?-1:1);
+nr=Math.max(1,Math.min(VH-2,nr));nc=Math.max(1,Math.min(VW-2,nc));
+var wk=G.zone==='hell'?T.HF:T.CF;
+if(map[nr]&&map[nr][nc]&&map[nr][nc].t===wk)spawnMon(type,nr,nc);
+}
+LOG('!! '+type+' minions summoned!');
+}
+
+function playerKO(){
+var loss=Math.floor(G.gold*.1);G.gold=Math.max(0,G.gold-loss);
+G.hp=Math.floor(G.mhp*.4);G.zone='farm';G.px=10;G.py=7;
+LOG('KO! Lost '+loss+'g. Woke up at home.');
+}
+
+// ── SLEEP ─────────────────────────────────────────────
+function sleepNow(){
+if(G.zone!=='farm'){LOG('You must be on your farm to sleep in your bed!');return;}
+nextDay();
+}
+function nextDay(){
+G.day++;G.hr=6;G.mn=0;G.nrg=100;G.hp=G.mhp;
+G.sleep=Math.min(100,G.sleep+60);G.mental=Math.min(100,G.mental+40);
+G.hallucActive=false;G.hallucGhosts=[];
+if(G.day>28){G.day=1;G.si=(G.si+1)%4;}
+// Grow crops
+if(MAPS.farm)for(var r=0;r<VH;r++)for(var c=0;c<VW;c++){
+var t7=MAPS.farm[r][c];
+if(t7.t===T.GROWING&&t7.d.w){
+t7.d.days=(t7.d.days||0)+1;t7.d.w=false;
+if(t7.d.days>=GRD[SEASONS[G.si]])t7.t=T.GROWN;
+}
+}
+// Regrow trees
+if(G.day%3===0&&MAPS.farm){
+[[2,1],[3,1],[12,1],[12,2]].forEach(function(rc){if(MAPS.farm[rc[0]]&&MAPS.farm[rc[0]][rc[1]]&&MAPS.farm[rc[0]][rc[1]].t===T.STUMP)MAPS.farm[rc[0]][rc[1]].t=T.TREE;});
+}
+// Animal products
+for(var ai=0;ai<G.animals.length;ai++){
+var a=G.animals[ai],an=ANIMALS[a.type];
+a.prodDay=(a.prodDay||0)+1;if(a.prodDay>=(an.days||1)){a.prodDay=0;a.prodReady=true;}
+}
+// NPC visitor (30% chance per day, only if no current visitor)
+if(!G.houseVisitor&&Math.random()<.3){
+G.houseVisitor=VISITORS[Math.floor(Math.random()*VISITORS.length)];
+G.visitorTimer=150;
+LOG(G.houseVisitor+' has come to visit you at home!');
+}
+G.fishing.on=false;
+if(!G.houseVisitor) LOG('Day '+G.day+', '+SEASONS[G.si]+'! HP and Energy restored.');
+chkQ();UI();render();saveGame();
+}
+
+// ── VISITOR MODAL ─────────────────────────────────────
+function openVisitorModal(){
+if(!G.houseVisitor)return;
+var name=G.houseVisitor;
+var msgs={
+Pierre:'Pierre: "I heard your farm is doing great! Here, take some seeds."',
+Emily:'Emily: "I brought some flowers from my garden for you!"',
+Harvey:'Harvey: "Just checking in on your health. Looking good!"',
+Willy:'Willy: "Caught some extra fish - thought you might want them."',
+Wizard:'Wizard: "I sense powerful energies on this farm. Fascinating."',
+Marnie:'Marnie: "Your animals look healthy! Here is some butter."',
+Linus:'Linus: "Found some wild herbs near the cave entrance for you."'
+};
+var gifts={Pierre:'Seeds',Emily:'Flower',Harvey:'Health Potion',Willy:'Carp',Wizard:'Crystal',Marnie:'Butter',Linus:'Lavender'};
+var giftQty={Seeds:3};
+var giftSell={Seeds:10,Flower:20,'Health Potion':150,Carp:35,Crystal:90,Butter:90,Lavender:30};
+var gName=gifts[name]||'Health Potion';
+iAdd(gName,giftQty[gName]||1,giftSell[gName]||50);
+G.hearts[name]=Math.min(10,(G.hearts[name]||0)+1);
+LOG(name+' visited and gave you: '+gName+'!');
+// Show dialog
+modal('VISITOR: '+name,
+'<p style="margin-bottom:6px">'+msgs[name]+'</p>'+
+'<p style="color:#FFD700">Gave you: '+gName+'</p>'+
+'<p style="color:#88ff88">Friendship +1 heart ('+G.hearts[name]+'/10)</p>'
+);
+G.houseVisitor=null;G.visitorTimer=0;
+chkQ();UI();
+}
+
+// ── FISHING ───────────────────────────────────────────
+function startFishing(){G.fishing={on:true,bar:50,zone:30+Math.random()*50,prog:0,tick:0};G.nrg-=5;LOG('Fishing! Click canvas rapidly to keep bar in green zone!');}
+function fishTick(){
+if(!G.fishing.on)return;
+var f=G.fishing;f.bar+=.75;if(f.bar>112)f.bar=112;
+f.zone+=Math.sin(f.tick*.08)*2+(Math.random()-.5)*.5;f.zone=Math.max(0,Math.min(96,f.zone));f.tick++;
+if(f.bar>=f.zone&&f.bar<=f.zone+24)f.prog=Math.min(100,f.prog+2.5);
+else f.prog=Math.max(0,f.prog-1.5);
+if(f.prog>=100){
+var fish=FISH[Math.floor(Math.random()*FISH.length)];
+var gv=FISHG[SEASONS[G.si]]+G.lv*5;
+iAdd(fish,1,gv);addXP(22);G.fish++;
+ftext(G.px*TW,G.py*TW-20,'Caught: '+fish,'#88ddff');LOG('Caught '+fish+'! Worth '+gv+'g');
+G.fishing.on=false;UI();chkQ();
+}
+if(f.tick>420){LOG('Fish got away!');G.fishing.on=false;}
+}
+
+// ── MONSTER AI ────────────────────────────────────────
+function monAI(){
+if(G.zone!=='cave'&&G.zone!=='hell')return;
+G.mtick++;
+var i,m,mt,ang,nr,nc;
+for(i=0;i<G.monsters.length;i++){
+m=G.monsters[i];if(!m.alive)continue;
+mt=MT[m.tp];if(!mt)continue;
+m.tick=(m.tick||0)+1;
+var spd=mt.spd+(m.phase2?.5:0);
+if(m.tick<Math.floor(55/spd))continue;
+m.tick=0;
+
+// ── BOSS SPECIAL ATTACKS ──────────────────────────
+if(m.isBoss){
+m.pTick=(m.pTick||0)+1;
+var special=mt.special||'proj';
+
+if(special==='8way'&&m.pTick>=4){
+// Slime King: 8-directional slime shots
+m.pTick=0;
+for(var a=0;a<8;a++){ang=a*Math.PI/4;G.projectiles.push({x:m.c+.5,y:m.r+.5,dx:Math.cos(ang)*.22,dy:Math.sin(ang)*.22,dmg:mt.atk,alive:true,timer:100,boss:true,slime:true,fromPlayer:false});}
+// Summon slimes at player vicinity
+if(Math.random()<.5&&mt.minion){
+var smr=Math.max(1,Math.min(VH-2,G.py+(Math.random()<.5?-2:2)));
+var smc=Math.max(1,Math.min(VW-2,G.px+(Math.random()<.5?-2:2)));
+if(getTile(smr,smc).t===T.CF) spawnMon(mt.minion,smr,smc);
+}
+}else if(special==='circle'&&m.pTick>=5){
+// Bat Queen: rotating circle + aimed lines
+m.ang=(m.ang||0)+.2;m.pTick=0;
+for(var a2=0;a2<6;a2++){ang=m.ang+a2*Math.PI/3;G.projectiles.push({x:m.c+.5,y:m.r+.5,dx:Math.cos(ang)*.2,dy:Math.sin(ang)*.2,dmg:Math.floor(mt.atk*.7),alive:true,timer:120,boss:true,fromPlayer:false});}
+// Aimed shots at player
+var aimA=Math.atan2(G.py-m.r,G.px-m.c);
+for(var li3=0;li3<3;li3++){G.projectiles.push({x:m.c+.5,y:m.r+.5,dx:Math.cos(aimA)*.3,dy:Math.sin(aimA)*.3,dmg:mt.atk,alive:true,timer:80,boss:true,fromPlayer:false});}
+// Spawn bats
+if(Math.random()<.35&&mt.minion){
+var bmr=Math.max(1,Math.min(VH-2,Math.round(m.r)+(Math.random()<.5?-1:1)));
+var bmc=Math.max(1,Math.min(VW-2,Math.round(m.c)+(Math.random()<.5?-1:1)));
+if(getTile(bmr,bmc).t===T.CF)spawnMon(mt.minion,bmr,bmc);
+}
+}else if(special==='triple'&&m.pTick>=4){
+// Bone Lord: 3-shot spread
+m.pTick=0;var ba=Math.atan2(G.py-m.r,G.px-m.c);
+for(var sp=0;sp<3;sp++){var soff=(sp-1)*.35;G.projectiles.push({x:m.c+.5,y:m.r+.5,dx:Math.cos(ba+soff)*.28,dy:Math.sin(ba+soff)*.28,dmg:mt.atk,alive:true,timer:90,boss:true,fromPlayer:false});}
+if(Math.random()<.4&&mt.minion){var sk=G.monsters.filter(function(x){return x.alive&&x.tp==='skeleton';});if(sk.length<6)spawnMon(mt.minion,Math.max(1,Math.min(VH-2,Math.round(m.r)+1)),Math.max(1,Math.min(VW-2,Math.round(m.c)+1)));}
+}else if(special==='web'&&m.pTick>=3){
+// Spider Queen: web projectiles that slow, radial burst
+m.pTick=0;
+for(var a3=0;a3<4;a3++){ang=a3*Math.PI/2+m.ang;m.ang+=.1;G.projectiles.push({x:m.c+.5,y:m.r+.5,dx:Math.cos(ang)*.24,dy:Math.sin(ang)*.24,dmg:mt.atk,alive:true,timer:110,boss:true,fromPlayer:false});}
+}else if(special==='burst'&&m.pTick>=5){
+// Crystal Golem: crystal burst from self
+m.pTick=0;
+for(var a4=0;a4<12;a4++){ang=a4*Math.PI/6;G.projectiles.push({x:m.c+.5,y:m.r+.5,dx:Math.cos(ang)*.18,dy:Math.sin(ang)*.18,dmg:mt.atk*.6|0,alive:true,timer:130,boss:true,crystal:true,fromPlayer:false});}
+}else if(special==='sweep'&&m.pTick>=4){
+// Cave Dragon: sweeping fire breath in arc
+m.pTick=0;var dba=Math.atan2(G.py-m.r,G.px-m.c);
+for(var sw=0;sw<5;sw++){var swOff=(sw-2)*.25;G.projectiles.push({x:m.c+.5,y:m.r+.5,dx:Math.cos(dba+swOff)*.3,dy:Math.sin(dba+swOff)*.3,dmg:mt.atk,alive:true,timer:80,boss:true,fromPlayer:false});}
+if(Math.random()<.45&&mt.minion)spawnMon(mt.minion,Math.max(1,Math.min(VH-2,Math.round(m.r))),Math.max(1,Math.min(VW-2,Math.round(m.c)+2)));
+}else if(special==='summon'&&m.pTick>=6){
+// Necromancer: summon minions + proj
+m.pTick=0;
+var na=Math.atan2(G.py-m.r,G.px-m.c);
+G.projectiles.push({x:m.c+.5,y:m.r+.5,dx:Math.cos(na)*.25,dy:Math.sin(na)*.25,dmg:mt.atk,alive:true,timer:90,boss:true,fromPlayer:false});
+if(mt.minion){for(var ns=0;ns<2;ns++){var nmr=Math.max(1,Math.min(VH-2,Math.round(m.r)+(ns===0?-1:1))),nmc=Math.max(1,Math.min(VW-2,Math.round(m.c)));if(getTile(nmr,nmc).t===T.CF)spawnMon(mt.minion,nmr,nmc);}}
+}else if(special==='inferno'&&m.pTick>=3){
+// Hell Lord: inferno ring + aimed
+m.pTick=0;m.ang=(m.ang||0)+.3;
+for(var a5=0;a5<8;a5++){ang=m.ang+a5*Math.PI/4;G.projectiles.push({x:m.c+.5,y:m.r+.5,dx:Math.cos(ang)*.22,dy:Math.sin(ang)*.22,dmg:mt.atk*.8|0,alive:true,timer:100,hell:true,boss:true,fromPlayer:false});}
+var ia=Math.atan2(G.py-m.r,G.px-m.c);
+G.projectiles.push({x:m.c+.5,y:m.r+.5,dx:Math.cos(ia)*.35,dy:Math.sin(ia)*.35,dmg:mt.atk,alive:true,timer:80,hell:true,boss:true,fromPlayer:false});
+}else if(mt.proj&&m.pTick>=3){
+// Generic projectile
+m.pTick=0;var ga=Math.atan2(G.py-m.r,G.px-m.c);
+G.projectiles.push({x:m.c+.5,y:m.r+.5,dx:Math.cos(ga)*.25,dy:Math.sin(ga)*.25,dmg:mt.atk,alive:true,timer:90,boss:true,fromPlayer:false});
+}
+}else{
+// ── REGULAR MONSTER AI ────────────────────────────
+if(mt.proj&&Math.abs(m.r-G.py)<=4&&Math.abs(m.c-G.px)<=4){
+m.pTick=(m.pTick||0)+1;
+if(m.pTick>=3){m.pTick=0;var ra=Math.atan2(G.py-m.r,G.px-m.c);G.projectiles.push({x:m.c+.5,y:m.r+.5,dx:Math.cos(ra)*.22,dy:Math.sin(ra)*.22,dmg:mt.atk,alive:true,timer:90,boss:false,hell:!!mt.col&&mt.col==='#aa44aa',fromPlayer:false});}
+}
+}
+
+// ── MOVEMENT TOWARD PLAYER ────────────────────────
+var dr2=Math.sign(G.py-m.r),dc2=Math.sign(G.px-m.c);
+nr=m.r+dr2;nc=m.c+dc2;
+var wk=G.zone==='hell'?[T.HF,T.LADD]:[T.CF,T.LADD,T.ORE,T.CRYSTAL,T.CBOSS];
+if(nr>=0&&nr<VH&&nc>=0&&nc<VW){
+var nt=getTile(nr,nc);
+var ok=false;for(var wi=0;wi<wk.length;wi++){if(nt.t===wk[wi]){ok=true;break;}}
+if(ok&&!monAt(nr,nc)){m.r=nr;m.c=nc;}
+}
+
+// ── MELEE ATTACK ──────────────────────────────────
+if(Math.abs(m.r-G.py)<=1&&Math.abs(m.c-G.px)<=1){
+var def2=getDef(),mdmg2=Math.max(1,mt.atk-def2+(m.phase2?5:0));
+G.hp=Math.max(0,G.hp-mdmg2);ftext(G.px*TW,G.py*TW-10,'-'+mdmg2,'#ff2222');
+if(G.hp<=0)playerKO();UI();
+}
+}
+}
+
+// ── PROJECTILE TICK ───────────────────────────────────
+function projTick(){
+G.ptick++;
+var i,p,pr,pc,mh;
+for(i=G.projectiles.length-1;i>=0;i--){
+p=G.projectiles[i];if(!p.alive)continue;
+p.x+=p.dx;p.y+=p.dy;p.timer--;
+if(p.timer<=0){p.alive=false;continue;}
+pr=Math.round(p.y);pc=Math.round(p.x);
+// Wall collision
+var ct=getTile(pr,pc);
+if(ct&&(ct.t===T.CW||ct.t===T.HW)){p.alive=false;continue;}
+if(p.fromPlayer){
+mh=monAt(pr,pc);
+if(mh){mh.hp-=p.dmg;ptcl(pc*TW,pr*TW,'#ff4444');ftext(pc*TW,pr*TW-8,'-'+p.dmg,'#ff4444');p.alive=false;if(mh.hp<=0)killMon(mh,pr,pc);}
+}else{
+if(pr===G.py&&pc===G.px){
+var def3=getDef(),dmg3=Math.max(1,p.dmg-def3);
+G.hp=Math.max(0,G.hp-dmg3);ftext(G.px*TW,G.py*TW-10,'-'+dmg3,'#f00');p.alive=false;
+if(G.hp<=0)playerKO();UI();
+}
+}
+}
+var alive2=[];for(var j=0;j<G.projectiles.length;j++){if(G.projectiles[j].alive&&G.projectiles[j].timer>0)alive2.push(G.projectiles[j]);}
+G.projectiles=alive2;
+}
+
+// ── PET AI ────────────────────────────────────────────
+function petAI(){
+for(var i=0;i<G.pets.length;i++){
+var p=G.pets[i];if(!p.alive)continue;
+var pi=PETS[p.type];if(!pi)continue;
+var nearest=null,nDist=9999;
+for(var j=0;j<G.monsters.length;j++){var m=G.monsters[j];if(!m.alive)continue;var d=Math.abs(m.r-p.y)+Math.abs(m.c-p.x);if(d<nDist){nDist=d;nearest=m;}}
+if(nearest&&nDist<5){
+p.x+=(nearest.c-p.x)*.07;p.y+=(nearest.r-p.y)*.07;
+if(Math.abs(nearest.c-p.x)<1&&Math.abs(nearest.r-p.y)<1){nearest.hp-=pi.atk;if(nearest.hp<=0)killMon(nearest,Math.round(nearest.r),Math.round(nearest.c));}
+}else{p.x+=(G.px-p.x)*.05;p.y+=(G.py-p.y)*.05;}
+}
+}
+
+// ── MENTAL / SLEEP TICK ───────────────────────────────
+function mentalTick(){
+// Drain sleep/mental over time
+if(G.frame%300===0){G.sleep=Math.max(0,G.sleep-3);if(G.sleep<30)G.mental=Math.max(0,G.mental-2);}
+// Hallucination trigger
+if(G.mental<40&&!G.hallucActive&&Math.random()<.005){
+G.hallucActive=true;G.hallucTimer=280+Math.floor(Math.random()*180);LOG('Your mind is slipping... the world seems wrong.');
+}
+if(G.hallucActive){
+G.hallucTimer--;
+if(G.hallucTimer<=0){G.hallucActive=false;G.survivedHalluc=true;chkQ();LOG('The hallucination passed.');}
+if(G.frame%25===0&&Math.random()<.45) G.hallucGhosts.push({x:Math.random()*(VW-2)+1,y:Math.random()*(VH-2)+1,vx:(Math.random()-.5)*.04,vy:(Math.random()-.5)*.04,born:G.frame});
+// Hallucination damage at very low mental
+if(Math.random()<.003&&G.mental<20){G.hp=Math.max(0,G.hp-3);ftext(G.px*TW,G.py*TW-20,'HALLUC -3','#aa00ff');if(G.hp<=0)playerKO();UI();}
+}
+// Lava damage
+if(G.zone==='hell'){var lt=getTile(G.py,G.px);if(lt&&lt.t===T.LAVA&&G.frame%60===0){G.hp=Math.max(0,G.hp-8);ftext(G.px*TW,G.py*TW-10,'-8 LAVA','#ff4400');if(G.hp<=0)playerKO();UI();}}
+// Regen
+if(G.activeEffects.regen>0&&G.frame%30===0)G.hp=Math.min(G.mhp,G.hp+2);
+// Decay all effects
+var effs=['speed','defense','attack','regen','torch'];
+for(var i=0;i<effs.length;i++){if(G.activeEffects[effs[i]]>0)G.activeEffects[effs[i]]--;}
+// Visitor timer
+if(G.houseVisitor){G.visitorTimer--;if(G.visitorTimer<=0){G.houseVisitor=null;}}
+}
+
+// ── QUESTS ────────────────────────────────────────────
+var QD=[
+{id:'fc',ti:'First Harvest',ds:'Harvest 1 crop.',npc:'Pierre',rg:100,rx:30,check:function(){return G.crops>=1;}},
+{id:'c10',ti:'Busy Farmer',ds:'Harvest 10 crops.',npc:'Pierre',rg:400,rx:80,check:function(){return G.crops>=10;}},
+{id:'h5',ti:'Herbalist',ds:'Pick 5 herbs.',npc:'Harvey',rg:150,rx:40,check:function(){return G.herbs>=5;}},
+{id:'h20',ti:'Master Herbalist',ds:'Pick 20 herbs.',npc:'Harvey',rg:400,rx:100,check:function(){return G.herbs>=20;}},
+{id:'mine1',ti:'Into the Depths',ds:'Enter the mine.',npc:'Harvey',rg:80,rx:20,check:function(){return G.deepFloor>1||G.zone==='cave';}},
+{id:'fl5',ti:'Deep Diver',ds:'Reach mine floor 5.',npc:'Wizard',rg:300,rx:80,check:function(){return G.deepFloor>=5;}},
+{id:'fl10',ti:'Abyss Walker',ds:'Reach mine floor 10.',npc:'Wizard',rg:800,rx:200,check:function(){return G.deepFloor>=10;}},
+{id:'fl15',ti:'Cave Legend',ds:'Reach mine floor 15.',npc:'Wizard',rg:1500,rx:350,check:function(){return G.deepFloor>=15;}},
+{id:'iron5',ti:'Iron Will',ds:'Have 5 Iron Ore.',npc:'Harvey',rg:300,rx:80,check:function(){return iCnt('Iron Ore')>=5;}},
+{id:'dia',ti:'Diamond Hunter',ds:'Find a Diamond.',npc:'Wizard',rg:1500,rx:300,check:function(){return iCnt('Diamond')>=1;}},
+{id:'cry',ti:'Crystal Seeker',ds:'Mine a Crystal.',npc:'Wizard',rg:400,rx:100,check:function(){return iCnt('Crystal')>=1;}},
+{id:'bsk',ti:'Slime King Slain',ds:'Defeat Slime King (fl.3).',npc:'Harvey',rg:600,rx:200,check:function(){return !!G.bossKilled.slime_king;}},
+{id:'bbq',ti:'Bat Queen Slain',ds:'Defeat Bat Queen (fl.5).',npc:'Harvey',rg:700,rx:250,check:function(){return !!G.bossKilled.bat_queen;}},
+{id:'bbl',ti:'Bone Lord Slain',ds:'Defeat Bone Lord (fl.8).',npc:'Harvey',rg:900,rx:300,check:function(){return !!G.bossKilled.bone_lord;}},
+{id:'bsq',ti:'Spider Queen Slain',ds:'Defeat Spider Queen (fl.10).',npc:'Wizard',rg:1000,rx:350,check:function(){return !!G.bossKilled.spider_queen;}},
+{id:'bcg',ti:'Crystal Golem Slain',ds:'Defeat Crystal Golem (fl.13).',npc:'Wizard',rg:1200,rx:400,check:function(){return !!G.bossKilled.crystal_golem;}},
+{id:'bcd',ti:'Dragon Slayer',ds:'Defeat Cave Dragon (fl.16).',npc:'Wizard',rg:1500,rx:500,check:function(){return !!G.bossKilled.cave_dragon;}},
+{id:'bnc',ti:'Necromancer Slain',ds:'Defeat Necromancer (fl.19).',npc:'Wizard',rg:2000,rx:700,check:function(){return !!G.bossKilled.necromancer;}},
+{id:'hell1',ti:'Hell Explorer',ds:'Enter the Hell dimension.',npc:'Wizard',rg:600,rx:150,check:function(){return G.zone==='hell'||G.hellFloor>1;}},
+{id:'hellb',ti:"Hell's Champion",ds:'Defeat the Hell Lord.',npc:'Wizard',rg:5000,rx:2000,check:function(){return !!G.bossKilled.hell_lord;}},
+{id:'fi5',ti:'Fisherman',ds:'Catch 5 fish.',npc:'Willy',rg:200,rx:70,check:function(){return G.fish>=5;}},
+{id:'fi15',ti:'Master Angler',ds:'Catch 15 fish.',npc:'Willy',rg:600,rx:180,check:function(){return G.fish>=15;}},
+{id:'m50',ti:'Veteran Warrior',ds:'Defeat 50 monsters.',npc:'Harvey',rg:800,rx:200,check:function(){var t=0;for(var k in G.kills)t+=G.kills[k];return t>=50;}},
+{id:'hp3',ti:'Good Neighbors',ds:'3 hearts with Pierre.',npc:'Pierre',rg:150,rx:40,check:function(){return (G.hearts.Pierre||0)>=3;}},
+{id:'wd20',ti:'Lumber Jack',ds:'Chop 20 trees.',npc:'Linus',rg:200,rx:60,check:function(){return G.trees>=20;}},
+{id:'rich',ti:'Golden Farmer',ds:'Get 5000 gold.',npc:'Pierre',rg:500,rx:200,check:function(){return G.gold>=5000;}},
+{id:'anm2',ti:'Animal Keeper',ds:'Have 2+ animal types.',npc:'Marnie',rg:200,rx:50,check:function(){var s={};for(var i=0;i<G.animals.length;i++)s[G.animals[i].type]=1;var c3=0;for(var k in s)c3++;return c3>=2;}},
+{id:'pet1',ti:'Best Friend',ds:'Adopt a pet.',npc:'Marnie',rg:150,rx:40,check:function(){return G.pets.length>0;}},
+{id:'whamm',ti:'Whack Champion',ds:'Score 10+ in Whack-a-Mole.',npc:'Linus',rg:300,rx:80,check:function(){return (G.whackBest||0)>=10;}},
+{id:'cft',ti:'Craftsman',ds:'Craft any armor.',npc:'Pierre',rg:200,rx:60,check:function(){return G.armorCrafted;}},
+{id:'halluc',ti:'Mental Fortitude',ds:'Survive a hallucination.',npc:'Harvey',rg:250,rx:70,check:function(){return G.survivedHalluc;}},
+{id:'visitor',ti:'Open House',ds:'Receive an NPC visitor.',npc:'Pierre',rg:100,rx:30,check:function(){return G.houseVisitorHad;}},
+{id:'4s',ti:'Four Seasons',ds:'Harvest in all 4 seasons.',npc:'Pierre',rg:1000,rx:300,check:function(){return G.seasonCrops.length>=4;}},
+];
+function initQ(saved){
+G.quests=[];
+for(var i=0;i<QD.length;i++){
+var q=QD[i];var sv=null;
+if(saved){for(var j=0;j<saved.length;j++){if(saved[j].id===q.id){sv=saved[j];break;}}}
+G.quests.push({id:q.id,ti:q.ti,ds:q.ds,npc:q.npc,rg:q.rg,rx:q.rx,check:q.check,done:sv?sv.done:false,claimed:sv?sv.claimed:false});
+}
+}
+function chkQ(){
+if(!G.quests)return;var any=false;
+for(var i=0;i<G.quests.length;i++){var q=G.quests[i];if(!q.done&&!q.claimed){try{if(q.check()){q.done=true;any=true;}}catch(e){}}
+}
+if(any)LOG('Quest complete! Check quest log (Q key).');
+}
+function claimQ(id){
+var q=null;for(var i=0;i<G.quests.length;i++){if(G.quests[i].id===id){q=G.quests[i];break;}}
+if(!q||!q.done||q.claimed)return;
+q.claimed=true;G.qdone++;G.gold+=q.rg;addXP(q.rx);
+LOG('Quest claimed: '+q.ti+'! +'+q.rg+'g +'+q.rx+'xp');UI();openQuests();
+}
+
+// ── CRAFTING ──────────────────────────────────────────
+var RECIPES=[
+{n:'Bamboo Armor',res:{t:'armor',id:'bamboo'},req:[{n:'Bamboo',q:10},{n:'Wood',q:5}],lv:3},
+{n:'Wood Armor',res:{t:'armor',id:'wood'},req:[{n:'Wood',q:15},{n:'Stone',q:5}],lv:6},
+{n:'Plastic Armor',res:{t:'armor',id:'plastic'},req:[{n:'Iron Ore',q:8},{n:'Coal',q:5}],lv:8},
+{n:'Stone Armor',res:{t:'armor',id:'stone'},req:[{n:'Stone',q:20},{n:'Iron Ore',q:10}],lv:10},
+{n:'Reinforced Stone',res:{t:'armor',id:'reinf'},req:[{n:'Stone',q:30},{n:'Iron Ore',q:20},{n:'Gold Ore',q:5}],lv:15},
+{n:'Layered Reinf.',res:{t:'armor',id:'layered'},req:[{n:'Stone',q:50},{n:'Gold Ore',q:15},{n:'Diamond',q:2}],lv:20},
+{n:'Stone Sword',res:{t:'weapon',id:'stone_sw'},req:[{n:'Stone',q:10},{n:'Wood',q:3}],lv:2},
+{n:'Spear',res:{t:'weapon',id:'spear'},req:[{n:'Iron Ore',q:8},{n:'Wood',q:6}],lv:7},
+{n:'Battle Axe',res:{t:'weapon',id:'axe_w'},req:[{n:'Iron Ore',q:12},{n:'Wood',q:8}],lv:8},
+{n:'Bow',res:{t:'weapon',id:'bow'},req:[{n:'Wood',q:10},{n:'Iron Ore',q:5}],lv:5},
+{n:'Magic Staff',res:{t:'weapon',id:'staff'},req:[{n:'Gold Ore',q:8},{n:'Diamond',q:1}],lv:14},
+{n:'Crystal Staff',res:{t:'weapon',id:'crystal_staff'},req:[{n:'Crystal',q:5},{n:'Diamond',q:2}],lv:16},
+{n:'Speed Potion',res:{t:'effect',id:'speed',dur:300},req:[{n:'Chamomile',q:2},{n:'Bamboo',q:3}],lv:1},
+{n:'Defense Potion',res:{t:'effect',id:'defense',dur:200},req:[{n:'Stone',q:5},{n:'Egg',q:1}],lv:3},
+{n:'Rage Potion',res:{t:'effect',id:'attack',dur:150},req:[{n:'Fireblossom',q:1},{n:'Monster Drop',q:3}],lv:10},
+{n:'Regen Potion',res:{t:'effect',id:'regen',dur:400},req:[{n:'Lavender',q:2},{n:'Milk',q:1}],lv:2},
+{n:'Torch',res:{t:'effect',id:'torch',dur:500},req:[{n:'Wood',q:3},{n:'Coal',q:1}],lv:1},
+{n:'Dog Whistle',res:{t:'pet',id:'dog'},req:[{n:'Wood',q:8},{n:'Feather',q:2}],lv:4},
+{n:'Cat Whistle',res:{t:'pet',id:'cat'},req:[{n:'Bamboo',q:5},{n:'Milk',q:2}],lv:4},
+{n:'Fox Whistle',res:{t:'pet',id:'fox'},req:[{n:'Wood',q:12},{n:'Fireblossom',q:2}],lv:8},
+{n:'Wolf Whistle',res:{t:'pet',id:'wolf'},req:[{n:'Iron Ore',q:6},{n:'Monster Drop',q:5}],lv:12},
+];
+function openCraft(){
+var h='<p style="margin-bottom:4px">Level: '+G.lv+'</p>';
+for(var i=0;i<RECIPES.length;i++){
+var rec=RECIPES[i];
+var can=G.lv>=rec.lv&&rec.req.every(function(rr){return iCnt(rr.n)>=rr.q;});
+var lk=G.lv<rec.lv;
+var rqs=rec.req.map(function(rr){return rr.n+'x'+rr.q+'('+iCnt(rr.n)+')';}).join(' ');
+h+='<div class="mr" style="opacity:'+(lk?.4:can?1:.7)+'"><span style="flex:1">'+rec.n+(lk?' [Lv'+rec.lv+']':'')+'</span><span style="flex:1;font-size:8px;color:#666">'+rqs+'</span><button class="mb" '+((!can||lk)?'disabled ':'')+'data-craft="'+i+'">MAKE</button></div>';
+}
+modal('CRAFTING',h);
+var btns=document.querySelectorAll('[data-craft]');
+for(var bi=0;bi<btns.length;bi++){
+(function(btn){btn.addEventListener('click',function(){doCraft(parseInt(btn.getAttribute('data-craft'),10));});})(btns[bi]);
+}
+}
+function doCraft(idx){
+var rec=RECIPES[idx];if(!rec)return;
+if(G.lv<rec.lv){LOG('Need Lv'+rec.lv+'!');return;}
+for(var j=0;j<rec.req.length;j++){if(iCnt(rec.req[j].n)<rec.req[j].q){LOG('Missing: '+rec.req[j].n);return;}}
+for(var k=0;k<rec.req.length;k++)iRem(rec.req[k].n,rec.req[k].q);
+var res=rec.res;
+if(res.t==='armor'){G.armor=res.id;G.armorCrafted=true;LOG('Crafted '+rec.n+'! Equipped.');}
+else if(res.t==='weapon'){G.weapon=res.id;LOG('Crafted '+rec.n+'! Equipped.');}
+else if(res.t==='effect'){G.activeEffects[res.id]=res.dur||200;LOG('Used '+rec.n+'!');}
+else if(res.t==='pet'){
+var already=false;for(var pi3=0;pi3<G.pets.length;pi3++){if(G.pets[pi3].type===res.id){already=true;break;}}
+if(already){LOG('Already have this pet!');}
+else{G.pets.push({type:res.id,x:G.px+1,y:G.py,hp:60,mhp:60,alive:true});LOG(PETS[res.id].n+' joined you!');}
+}
+G.armorCrafted=true;chkQ();UI();openCraft();
+}
+
+// ── SHOP ──────────────────────────────────────────────
+var SHOPLIST=[
+{n:'Seeds',q:5,sg:10,c:50},{n:'Health Potion',q:1,sg:150,c:150},
+{n:'Energy Tonic',q:1,sg:80,c:80},{n:'Sleep Potion',q:1,sg:0,c:60},
+{n:'Mental Herb',q:1,sg:0,c:70},{n:'Iron Sword',q:1,sg:100,c:600},
+{n:'Gift Bouquet',q:1,sg:0,c:200},{n:'Bamboo',q:5,sg:6,c:30},
+];
+function openShop(){
+var h='<p style="margin-bottom:4px">Gold: '+G.gold+'g</p><p style="color:#FFD700;margin-bottom:3px">--- BUY ---</p>';
+for(var i=0;i<SHOPLIST.length;i++){
+var it=SHOPLIST[i];
+h+='<div class="mr"><span style="flex:1">'+it.n+'</span><span style="color:#FFD700">'+it.c+'g</span><button class="mb" data-shopbuy="'+i+'">'+it.q+'x</button></div>';
+}
+h+='<p style="color:#FFD700;margin:5px 0 3px">--- SELL ---</p>';
+var sellable=[];for(var j=0;j<G.inv.length;j++){if(G.inv[j].sg>0)sellable.push(G.inv[j]);}
+if(!sellable.length)h+='<p>Nothing to sell yet.</p>';
+for(var k=0;k<sellable.length;k++){
+h+='<div class="mr"><span style="flex:1">'+sellable[k].n+' x'+sellable[k].q+'</span><span style="color:#FFD700">'+(sellable[k].q*sellable[k].sg)+'g</span><button class="mb" data-shopsell="'+sellable[k].n+'">SELL</button></div>';
+}
+modal("PIERRE'S SHOP",h);
+document.querySelectorAll('[data-shopbuy]').forEach(function(btn){btn.addEventListener('click',function(){
+var idx2=parseInt(btn.getAttribute('data-shopbuy'),10),it=SHOPLIST[idx2];
+if(G.gold<it.c){LOG('Not enough gold!');return;}
+G.gold-=it.c;iAdd(it.n,it.q,it.sg);
+if(it.n==='Seeds')G.seeds+=it.q;
+if(it.n==='Iron Sword')G.weapon='iron_sw';
+LOG('Bought '+it.n+'!');UI();openShop();
+});});
+document.querySelectorAll('[data-shopsell]').forEach(function(btn){btn.addEventListener('click',function(){
+var nm=btn.getAttribute('data-shopsell');
+for(var i2=0;i2<G.inv.length;i2++){if(G.inv[i2].n===nm){G.gold+=G.inv[i2].q*G.inv[i2].sg;G.inv.splice(i2,1);LOG('Sold '+nm+'!');UI();openShop();return;}}
+});});
+}
+
+// ── INVENTORY ─────────────────────────────────────────
+function openInv(){
+var ar=ARMORS[0];for(var i=0;i<ARMORS.length;i++){if(ARMORS[i].id===G.armor){ar=ARMORS[i];break;}}
+var wp=WEAPONS[G.weapon]||WEAPONS.fists;
+var h='<p style="margin-bottom:4px">WPN:'+wp.n+' ATK+'+(wp.atk)+' | ARM:'+ar.n+' DEF+'+ar.def+'</p>';
+h+='<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-bottom:4px">';
+for(var i=0;i<20;i++){
+var it=G.inv[i];
+h+='<div style="background:#120800;border:1px solid '+(it?'#8B6914':'#1a0e00')+';height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:2px;cursor:pointer;font-family:monospace;font-size:8px;color:#ccc" '+(it?'data-useinv="'+i+'"':'')+'>'+(it?it.n.slice(0,7)+'<br>x'+it.q:'')+'</div>';
+}
+h+='</div>';
+modal('INVENTORY',h);
+document.querySelectorAll('[data-useinv]').forEach(function(btn){btn.addEventListener('click',function(){useInvItem(parseInt(btn.getAttribute('data-useinv'),10));});});
+}
+function useInvItem(idx){
+var it=G.inv[idx];if(!it)return;
+var n=it.n;
+if(n==='Health Potion'||n==='Cheese'){var hp3=n==='Cheese'?30:50;G.hp=Math.min(G.mhp,G.hp+hp3);iRem(n,1);LOG('+'+hp3+' HP!');}
+else if(n==='Energy Tonic'){G.nrg=Math.min(100,G.nrg+40);iRem(n,1);LOG('+40 Energy!');}
+else if(n==='Sleep Potion'){G.sleep=Math.min(100,G.sleep+50);iRem(n,1);LOG('Sleep restored +50!');}
+else if(n==='Mental Herb'||n==='PeaceRoot'){G.mental=Math.min(100,G.mental+35);G.hallucActive=false;iRem(n,1);G.survivedHalluc=true;LOG('Mental clarity restored!');chkQ();}
+else if(n==='Gift Bouquet'){iRem(n,1);for(var k in G.hearts)G.hearts[k]=Math.min(10,(G.hearts[k]||0)+2);LOG('+2 hearts with all NPCs!');}
+else{
+// Check herb table
+var hi2=null;for(var hk in HERBS){if(HERBS[hk].n===n){hi2=HERBS[hk];break;}}
+if(hi2){if(hi2.heal)G.hp=Math.min(G.mhp,G.hp+(hi2.heal||0));if(hi2.mental)G.mental=Math.min(100,G.mental+(hi2.mental||0));if(hi2.nrg)G.nrg=Math.min(100,G.nrg+(hi2.nrg||0));if(hi2.torch)G.activeEffects.torch=300;if(hi2.atk)G.activeEffects.attack=200;if(hi2.def)G.activeEffects.defense=150;iRem(n,1);LOG('Used '+n+'!');}
+else{LOG(n+' - use in field or sell in shop.');closeModal();return;}
+}
+UI();chkQ();openInv();
+}
+
+// ── ANIMALS ───────────────────────────────────────────
+function openAnimals(){
+var h='<p style="margin-bottom:4px">Use PET tool to collect! Animals produce daily.</p>';
+for(var i=0;i<G.animals.length;i++){
+var a=G.animals[i],an=ANIMALS[a.type];
+h+='<div class="mr">'+an.n+' -> '+an.pn+'/'+an.days+'d '+
+(a.prodReady?'<button class="mb" data-acol="'+i+'">Collect</button>':'(producing...)')+'</div>';
+}
+h+='<p style="color:#FFD700;margin:5px 0 3px">--- Buy Animals ---</p>';
+var buyList=[{type:'duck',c:400},{type:'rabbit',c:600},{type:'sheep',c:800},{type:'pig',c:1200},{type:'goat',c:700},{type:'alpaca',c:2000}];
+for(var j=0;j<buyList.length;j++){
+var opt=buyList[j];
+var already=false;for(var k=0;k<G.animals.length;k++){if(G.animals[k].type===opt.type){already=true;break;}}
+if(already)continue;
+var an2=ANIMALS[opt.type];
+h+='<div class="mr">'+an2.n+' ('+opt.c+'g)<button class="mb" data-abuy="'+j+'" data-atype="'+opt.type+'" data-acost="'+opt.c+'">BUY</button></div>';
+}
+modal('ANIMALS ('+G.animals.length+')',h);
+document.querySelectorAll('[data-acol]').forEach(function(btn){btn.addEventListener('click',function(){
+var idx3=parseInt(btn.getAttribute('data-acol'),10),a3=G.animals[idx3];
+if(!a3||!a3.prodReady)return;var an3=ANIMALS[a3.type];iAdd(an3.pn,1,an3.pv);a3.prodReady=false;LOG('Collected '+an3.pn+'!');UI();chkQ();openAnimals();
+});});
+document.querySelectorAll('[data-abuy]').forEach(function(btn){btn.addEventListener('click',function(){
+var type=btn.getAttribute('data-atype'),cost=parseInt(btn.getAttribute('data-acost'),10);
+if(G.gold<cost){LOG('Not enough gold!');return;}
+G.gold-=cost;G.animals.push({type:type,x:16.5+G.animals.length*.7,y:11.5,prodDay:0,prodReady:false});
+LOG('Bought '+ANIMALS[type].n+'!');UI();openAnimals();
+});});
+}
+
+// ── NPCs ──────────────────────────────────────────────
+var NPCD={
+Pierre:{l:["Shop is open every day!","Sell crops for gold.","Try crafting better armor.","Water crops daily.","Boss fights get very tough deep down."]},
+Emily:{l:["I love the herb garden!","Crafting unlocks so much.","Moonshade restores sanity.","The cave has amazing crystals!","Sleep keeps your mind clear."]},
+Harvey:{l:["Sleep fully restores HP and Energy!","Low mental causes hallucinations.","Herbs from the cave heal passively.","Armor reduces all damage taken.","Your health matters most."]},
+Willy:{l:["Summer fish sell for most!","Click fast when fishing!","Octopus is the rarest catch.","Fishing is peaceful.","Try the pond on your farm."]},
+Wizard:{l:["7 cave bosses guard the depths.","Slime King shoots 8-way slime.","Bat Queen circles with wave attacks.","Crystal Golem bursts 12 projectiles!","Hell Lord is the ultimate challenge."]},
+Marnie:{l:["Alpacas make Fine Wool!","Collect animal products daily.","Animals produce more with care.","Pigs find truffles on their own.","More animals = more income."]},
+Linus:{l:["Bamboo grows on your farm.","Whack-a-Mole hones reflexes!","Explore endlessly - cave goes deep.","Crystal herbs heal very well.","Nature has everything you need."]},
+};
+function openNPCs(){
+var h='';
+for(var name in NPCD){
+var hv=G.hearts[name]||0;
+var hs='';for(var hi3=0;hi3<5;hi3++)hs+=(hi3<hv?'<3':'o');
+var pend=0;for(var qi3=0;qi3<G.quests.length;qi3++){if(G.quests[qi3].npc===name&&G.quests[qi3].done&&!G.quests[qi3].claimed)pend++;}
+h+='<div class="mr">'+name+' ['+hs+']'+(pend?' !! REWARD':'')+' <button class="mb" data-opennpc="'+name+'">TALK</button></div>';
+}
+h+='<p style="color:#FFD700;margin-top:6px">--- Minigames ---</p>';
+h+='<button class="mb" id="mWH" style="margin:3px">WHACK-A-MOLE</button>';
+h+='<button class="mb" id="mDI" style="margin:3px">DICE ROLL (50g)</button>';
+modal('VILLAGERS',h);
+document.querySelectorAll('[data-opennpc]').forEach(function(btn){btn.addEventListener('click',function(){openNPCDialog(btn.getAttribute('data-opennpc'));});});
+var mw=document.getElementById('mWH');if(mw)mw.addEventListener('click',startWhack);
+var md=document.getElementById('mDI');if(md)md.addEventListener('click',startDice);
+}
+function openNPCDialog(name){
+var d=NPCD[name];if(!d)return;
+var hv=G.hearts[name]||0;var hs='';for(var hi4=0;hi4<5;hi4++)hs+=(hi4<hv?'<3':'o');
+var line=d.l[G.day%d.l.length];
+var qh='';
+var claimable=[];for(var qi4=0;qi4<G.quests.length;qi4++){if(G.quests[qi4].npc===name&&G.quests[qi4].done&&!G.quests[qi4].claimed)claimable.push(G.quests[qi4]);}
+if(claimable.length){
+qh+='<p style="color:#FFD700;margin-top:5px">REWARDS READY:</p>';
+for(var ci=0;ci<claimable.length;ci++){
+qh+='<div class="mr">'+claimable[ci].ti+' (+'+claimable[ci].rg+'g +'+claimable[ci].rx+'xp)<button class="mb" data-clm="'+claimable[ci].id+'">CLAIM</button></div>';
+}
+}
+var gh='';
+if(G.inv.length){
+gh='<p style="color:#FFD700;margin-top:5px">GIVE GIFT (+1 heart):</p><div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:2px">';
+for(var ii=0;ii<G.inv.length;ii++) gh+='<button class="mb" data-giftnpc="'+name+'" data-giftitm="'+G.inv[ii].n+'">'+G.inv[ii].n.slice(0,6)+'</button>';
+gh+='</div>';
+}
+modal(name+' ('+hv+'/10 hearts)','<p style="margin-bottom:5px">'+name+': "'+line+'"</p><p>Hearts: '+hs+'</p>'+qh+gh);
+document.querySelectorAll('[data-clm]').forEach(function(btn){btn.addEventListener('click',function(){claimQ(btn.getAttribute('data-clm'));});});
+document.querySelectorAll('[data-giftnpc]').forEach(function(btn){btn.addEventListener('click',function(){
+var npc2=btn.getAttribute('data-giftnpc'),item=btn.getAttribute('data-giftitm');
+iRem(item,1);G.hearts[npc2]=Math.min(10,(G.hearts[npc2]||0)+1);
+LOG('Gave '+item+' to '+npc2+'! +1 heart');chkQ();UI();openNPCDialog(npc2);
+});});
+}
+
+// ── QUESTS UI ─────────────────────────────────────────
+function openQuests(){
+if(!G.quests)return;
+var done=0,total=G.quests.length;
+for(var i=0;i<G.quests.length;i++)if(G.quests[i].claimed)done++;
+var h='<p style="margin-bottom:4px">'+done+'/'+total+' complete</p>';
+var ready=[];for(var i=0;i<G.quests.length;i++){if(G.quests[i].done&&!G.quests[i].claimed)ready.push(G.quests[i]);}
+if(ready.length){h+='<p style="color:#4fc">READY (visit NPC):</p>';for(var ri=0;ri<ready.length;ri++)h+='<p style="color:#8f8">- '+ready[ri].ti+' -> '+ready[ri].npc+'</p>';}
+h+='<p style="color:#FFD700;margin:4px 0 2px">ACTIVE QUESTS:</p>';
+for(var j=0;j<G.quests.length;j++){
+var q=G.quests[j];if(q.claimed)continue;
+if(!q.done)h+='<div style="border-bottom:1px solid #1a0e00;padding:2px 0"><b style="color:#fff">'+q.ti+'</b> ['+q.npc+']<br><span style="color:#888;font-size:8px">'+q.ds+'</span><br><span style="color:#FFD700;font-size:8px">+'+q.rg+'g +'+q.rx+'xp</span></div>';
+}
+h+='<p style="color:#444;margin-top:4px;font-size:8px">Done: ';
+for(var k=0;k<G.quests.length;k++)if(G.quests[k].claimed)h+=G.quests[k].ti+' ';
+h+='</p>';
+modal('QUESTS ('+done+'/'+total+')',h);
+}
+
+// ── MINIGAMES ─────────────────────────────────────────
+function startWhack(){closeModal();G.minigame={type:'whack',score:0,active:-1,moleT:'mole',endTime:Date.now()+30000,tick:0};LOG('WHACK-A-MOLE! Click the mole/demon before it hides!');}
+function startDice(){if(G.gold<50){LOG('Need 50g!');return;}closeModal();G.minigame={type:'dice',bet:50,rolled:false,pd:0,hd:0};}
+function tickMG(){
+if(!G.minigame)return;var mg=G.minigame;
+if(mg.type==='whack'){
+mg.tick++;if(mg.tick%42===0){mg.active=Math.floor(Math.random()*9);mg.moleT=Math.random()<.22?'demon':'mole';}
+if(mg.tick%84===0)mg.active=-1;
+if(Date.now()>mg.endTime){
+if(!G.whackBest||mg.score>G.whackBest)G.whackBest=mg.score;
+G.gold+=mg.score*5;LOG('Whack done! Score:'+mg.score+' +'+(mg.score*5)+'g');G.minigame=null;chkQ();UI();
+}
+}
+}
+
+// ── MODAL ─────────────────────────────────────────────
+function modal(title,body){document.getElementById('mT').textContent=title;document.getElementById('mB').innerHTML=body;document.getElementById('modal').style.display='block';}
+function closeModal(){document.getElementById('modal').style.display='none';if(G.minigame&&G.minigame.type==='dice')G.minigame=null;}
+
+// ── UI UPDATE ─────────────────────────────────────────
+function UI(){
+var h2=G.hr%12||12,ap=G.hr<12?'AM':'PM';
+document.getElementById('sD').textContent=G.day;
+document.getElementById('sSs').textContent=SEASONS[G.si];
+document.getElementById('sTm').textContent=h2+':'+(G.mn<10?'0':'')+G.mn+ap;
+document.getElementById('sGo').textContent=G.gold;
+document.getElementById('sHP').textContent=G.hp;
+document.getElementById('sMH').textContent=G.mhp;
+document.getElementById('sEN').textContent=G.nrg;
+document.getElementById('sSL').textContent=G.sleep;
+document.getElementById('sMN').textContent=G.mental;
+document.getElementById('sLV').textContent=G.lv;
+document.getElementById('sXP').textContent=G.xp;
+document.getElementById('sXN').textContent=G.xpn;
+document.getElementById('sZN').textContent={farm:'Farm',village:'Village',cave:'Mine F'+G.caveFloor,hell:'Hell F'+G.hellFloor}[G.zone]||G.zone;
+var ar=ARMORS[0];for(var i=0;i<ARMORS.length;i++){if(ARMORS[i].id===G.armor){ar=ARMORS[i];break;}}
+var wp=WEAPONS[G.weapon]||WEAPONS.fists;
+document.getElementById('sAR').textContent=ar.n;
+document.getElementById('sWP').textContent=wp.n;
+document.getElementById('sQD').textContent=G.qdone;
+document.getElementById('hpf').style.width=(G.hp/G.mhp*100)+'%';
+document.getElementById('nrf').style.width=(G.nrg/100*100)+'%';
+document.getElementById('slf').style.width=(G.sleep/100*100)+'%';
+document.getElementById('mnf').style.width=(G.mental/100*100)+'%';
+}
+
+// ── SAVE / LOAD / DOWNLOAD ────────────────────────────
+var gameStarted=false;
+function saveGame(){
+if(!gameStarted)return;
+try{
+var qSave=[];for(var i=0;i<G.quests.length;i++)qSave.push({id:G.quests[i].id,done:G.quests[i].done,claimed:G.quests[i].claimed});
+localStorage.setItem('sdv_haiku_v3',JSON.stringify({
+gold:G.gold,hp:G.hp,mhp:G.mhp,nrg:G.nrg,sleep:G.sleep,mental:G.mental,
+lv:G.lv,xp:G.xp,xpn:G.xpn,baseAtk:G.baseAtk,def:G.def,weapon:G.weapon,armor:G.armor,
+day:G.day,si:G.si,hr:G.hr,mn:G.mn,seeds:G.seeds,inv:G.inv,hearts:G.hearts,kills:G.kills,
+crops:G.crops,fish:G.fish,ores:G.ores,trees:G.trees,herbs:G.herbs,
+seasonCrops:G.seasonCrops,bossKilled:G.bossKilled,armorCrafted:G.armorCrafted,
+survivedHalluc:G.survivedHalluc,whackBest:G.whackBest,qdone:G.qdone,quests:qSave,
+animals:G.animals,deepFloor:G.deepFloor,hellFloor:G.hellFloor,caveFloor:G.caveFloor,
+worldSeed:worldSeed,houseVisitorHad:G.houseVisitorHad
+}));
+LOG('Saved! Day '+G.day);
+}catch(e){LOG('Save error: '+e.message);}
+}
+function doDownload(){
+try{
+var html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+var blob=new Blob([html],{type:'text/html'});
+var url=URL.createObjectURL(blob);
+var a=document.createElement('a');a.href=url;a.download='stardew-valley-haiku.html';
+document.body.appendChild(a);a.click();
+setTimeout(function(){URL.revokeObjectURL(url);if(a.parentNode)a.parentNode.removeChild(a);},3000);
+var sm=document.getElementById('startMsg');if(sm)sm.textContent='Downloading! Open in WebPositive on HaikuOS - works fully offline.';
+if(gameStarted)LOG('Download started: stardew-valley-haiku.html');
+}catch(e){var sm2=document.getElementById('startMsg');if(sm2)sm2.textContent='Error: '+e.message;}
+}
+
+// ── INPUT ─────────────────────────────────────────────
+cv.addEventListener('mousedown',function(e){
+if(G.fishing.on){G.fishing.bar=Math.max(0,G.fishing.bar-18);return;}
+if(G.minigame&&G.minigame.type==='whack'){
+var rect=cv.getBoundingClientRect();
+var mx=(e.clientX-rect.left)*(640/rect.width),my=(e.clientY-rect.top)*(448/rect.height);
+var mg=G.minigame;
+if(mg.active>=0){
+var hx=150+(mg.active%3)*112,hy=130+Math.floor(mg.active/3)*72;
+if(mx>hx&&mx<hx+44&&my>hy&&my<hy+44){mg.score+=mg.moleT==='demon'?3:1;ptcl(mx,my,'#FFD700');mg.active=-1;}
+}
+return;
+}
+if(G.minigame)return;
+var rect2=cv.getBoundingClientRect();
+var cmx=(e.clientX-rect2.left)*(640/rect2.width),cmy=(e.clientY-rect2.top)*(448/rect2.height);
+var c=Math.floor(cmx/TW),r=Math.floor(cmy/TW);
+if(r<0||r>=VH||c<0||c>=VW)return;
+G.px=c;G.py=r;useTool(r,c);
+});
+
+document.addEventListener('keydown',function(e){
+if(e.key==='Escape'){closeModal();return;}
+if(G.minigame&&G.minigame.type==='dice'&&(e.key==='r'||e.key==='R')){
+var mg=G.minigame;
+if(mg.rolled){if(G.gold<50){LOG('Need 50g!');G.minigame=null;return;}G.gold-=50;}
+mg.pd=1+Math.floor(Math.random()*6);mg.hd=1+Math.floor(Math.random()*6);mg.rolled=true;
+if(mg.pd>mg.hd){G.gold+=mg.bet*2;ftext(300,200,'+'+mg.bet+'g','#0f0');}
+UI();return;
+}
+var mv={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};
+if(mv[e.key]){
+e.preventDefault();
+var dir=mv[e.key],nx=G.px+dir[0],ny=G.py+dir[1];
+if(nx<0||nx>=VW||ny<0||ny>=VH)return;
+var nt=getTile(ny,nx);
+var blocked=[T.CW,T.HW,T.FENCE,T.ROCK,T.WATER,T.CWATER];
+var isBlocked=false;for(var bi=0;bi<blocked.length;bi++){if(nt.t===blocked[bi]){isBlocked=true;break;}}
+if(!isBlocked){G.px=nx;G.py=ny;}
+// Zone transitions
+if(G.zone==='farm'&&G.px>=VW-1&&G.py>=5&&G.py<=8){G.zone='village';G.px=1;G.py=6;LOG('Arrived in Village!');}
+if(G.zone==='village'&&G.px<=0&&G.py>=5&&G.py<=8){G.zone='farm';G.px=VW-2;G.py=6;LOG('Back to Farm!');}
+if(G.zone==='farm'){var ft3=getTile(G.py,G.px);if(ft3&&ft3.t===T.CAVE_ENT){G.zone='cave';MAPS.cave=buildCave(G.caveFloor);respawn();LOG('Entered mine!');}}
+// Trap trigger on movement
+if(G.zone==='cave'){var trt=getTile(G.py,G.px);if(trt&&trt.t===T.TRAP&&!trt.d.triggered){useTool(G.py,G.px);}}
+// Monster bump
+if(G.zone==='cave'||G.zone==='hell'){var mh=monAt(G.py,G.px);if(mh&&G.tool==='sword')combat(mh,G.py,G.px);}
+// Visitor check
+if(G.zone==='farm'&&G.houseVisitor&&G.py>=1&&G.py<=3&&G.px>=16&&G.px<=19){openVisitorModal();}
+// Time advance
+G.mn+=3;if(G.mn>=60){G.mn=0;G.hr++;}if(G.hr>=26)sleepNow();
+UI();render();
+}
+var ts={'1':'hoe','2':'seed','3':'water','4':'harvest','5':'axe','6':'pick','7':'sword','8':'rod','9':'pet'};
+if(ts[e.key])ST(ts[e.key]);
+if(e.key===' '){e.preventDefault();useTool(G.py,G.px);}
+if(e.key==='e'||e.key==='E')openInv();
+if(e.key==='q'||e.key==='Q')openQuests();
+if(e.key==='c'||e.key==='C')openCraft();
+if(e.key==='n'||e.key==='N')openNPCs();
+if(e.key==='m'||e.key==='M'){modal('MINIGAMES','<button class="mb" id="mw3" style="margin:4px">WHACK-A-MOLE</button><button class="mb" id="md3" style="margin:4px">DICE ROLL (50g)</button>');var mw3=document.getElementById('mw3');if(mw3)mw3.addEventListener('click',startWhack);var md3=document.getElementById('md3');if(md3)md3.addEventListener('click',startDice);}
+if(e.key==='z'||e.key==='Z'){
+modal('HELP',
+'<p>WASD/Arrows = move</p><p>Space = use selected tool on tile</p>'+
+'<p>1-9 = select tool (hoe/seed/water/pick/axe/mine/sword/fish/pet)</p>'+
+'<p>E = inventory Q = quests C = crafting</p><p>N = village NPCs M = minigames</p><p>ESC = close menu</p>'+
+'<p style="color:#FFD700;margin-top:5px">ZONES:</p>'+
+'<p>Farm = your home. Walk RIGHT to Village. Walk south into CAVE.</p>'+
+'<p>Cave has 20+ floors with 7 bosses. Defeat Cave Dragon to unlock HELL.</p>'+
+'<p style="color:#FFD700;margin-top:5px">TIPS:</p>'+
+'<p>Sleep in bed to restore HP+Energy. Low sleep damages mental health.</p>'+
+'<p>Mental &lt; 40 causes hallucinations. Use Mental Herb or PeaceRoot.</p>'+
+'<p>Bosses: Slime King fl.3, Bat Queen fl.5, Bone Lord fl.8,</p>'+
+'<p>Spider Queen fl.10, Crystal Golem fl.13, Cave Dragon fl.16, Necromancer fl.19</p>');
+}
+});
+
+// ── GAME LOOP ─────────────────────────────────────────
+function loop(){
+G.frame++;
+monAI();projTick();petAI();fishTick();mentalTick();tickMG();chkQ();
+render();
+if(G.frame%120===0)UI();
+if(G.frame%3600===0)saveGame();
+requestAnimationFrame(loop);
+}
+
+// ── START SCREEN ANIMATION ────────────────────────────
+function animStart(){
+var sc=document.getElementById('startCv');if(!sc)return;
+var sct=sc.getContext('2d'),t=0;
+function frame(){
+sct.clearRect(0,0,400,110);
+sct.fillStyle='#87CEEB';sct.fillRect(0,0,400,65);
+sct.fillStyle='#5ab52a';sct.fillRect(0,60,400,50);
+sct.fillStyle='#3d8020';sct.fillRect(0,90,400,20);
+// Animated sun
+sct.fillStyle='#FFD700';sct.beginPath();sct.arc(60+Math.sin(t/80)*20,24,18,0,Math.PI*2);sct.fill();
+// Stars
+var stars2=[[30,10],[120,6],[220,12],[320,8],[380,5]];
+for(var si3=0;si3<stars2.length;si3++){
+sct.fillStyle='rgba(255,255,200,'+(0.3+0.3*Math.sin(t/25+si3))+')';
+sct.fillRect(stars2[si3][0],stars2[si3][1],2,2);
+}
+// Trees
+[55,155,280,380].forEach(function(tx){sct.fillStyle='#5a3010';sct.fillRect(tx+8,70,8,22);sct.fillStyle='#228B22';sct.beginPath();sct.arc(tx+12,65,12,0,Math.PI*2);sct.fill();});
+// Walking player (block character)
+var px2=(t*2)%420-20;
+sct.fillStyle='#5570cc';sct.fillRect(px2+4,68,12,13);
+sct.fillStyle='#ffc898';sct.beginPath();sct.arc(px2+10,67,6,0,Math.PI*2);sct.fill();
+sct.fillStyle='#3a7020';sct.fillRect(px2+3,61,14,5);
+// Crops
+[90,130,170,210].forEach(function(cx3,ci3){
+sct.fillStyle='#55aa22';sct.fillRect(cx3,68,2,14);
+sct.fillStyle=['#ff5588','#ffcc00','#ff7700','#88ccff'][ci3];
+sct.beginPath();sct.arc(cx3+1,67,5,0,Math.PI*2);sct.fill();
+});
+t++;requestAnimationFrame(frame);
+}
+frame();
+}
+
+// ── LAUNCH ────────────────────────────────────────────
+function launchGame(){
+document.getElementById('SS').style.display='none';
+document.getElementById('G').style.display='flex';
+if(!gameStarted){gameStarted=true;loop();}
+}
+function startGame(){
+freshG();worldSeed=Math.floor(Math.random()*99999)+1;
+chunks={};initMaps();initQ(null);
+iAdd('Seeds',5,10);iAdd('Health Potion',1,150);iAdd('Bamboo',3,6);iAdd('Wood',3,8);
+launchGame();UI();
+LOG('Welcome! WASD=move Space=use 1-9=tools E=bag Q=quests C=craft N=npc Z=help');
+}
+function loadGame(){
+try{
+var raw=localStorage.getItem('sdv_haiku_v3');
+if(!raw){document.getElementById('startMsg').textContent='No save found. Start a New Game!';return;}
+freshG();var sv=JSON.parse(raw);
+var keys=['gold','hp','mhp','nrg','sleep','mental','lv','xp','xpn','baseAtk','def','weapon','armor','day','si','hr','mn','seeds','inv','hearts','kills','crops','fish','ores','trees','herbs','bossKilled','armorCrafted','survivedHalluc','whackBest','qdone','animals','deepFloor','hellFloor','caveFloor','houseVisitorHad'];
+for(var k=0;k<keys.length;k++){if(sv[keys[k]]!==undefined)G[keys[k]]=sv[keys[k]];}
+G.seasonCrops=sv.seasonCrops||[];
+if(sv.worldSeed)worldSeed=sv.worldSeed;
+chunks={};initMaps();initQ(sv.quests);
+launchGame();UI();LOG('Save loaded! Day '+G.day+', '+SEASONS[G.si]+', Lv'+G.lv);
+}catch(e){document.getElementById('startMsg').textContent='Load error: '+e.message;}
+}
+
+// ── WIRE ALL BUTTONS ──────────────────────────────────
+document.getElementById('btnNew').addEventListener('click',startGame);
+document.getElementById('btnLoad').addEventListener('click',loadGame);
+document.getElementById('btnDL').addEventListener('click',doDownload);
+document.getElementById('SLEEP').addEventListener('click',sleepNow);
+document.getElementById('bSHOP').addEventListener('click',openShop);
+document.getElementById('bINV').addEventListener('click',openInv);
+document.getElementById('bNPC').addEventListener('click',openNPCs);
+document.getElementById('bQST').addEventListener('click',openQuests);
+document.getElementById('bCRF').addEventListener('click',openCraft);
+document.getElementById('bSAV').addEventListener('click',saveGame);
+document.getElementById('DLGAME').addEventListener('click',doDownload);
+document.getElementById('mClose').addEventListener('click',closeModal);
+['hoe','seed','water','harvest','axe','pick','sword','rod','pet'].forEach(function(tool){
+var el=document.getElementById('t-'+tool);
+if(el)el.addEventListener('click',function(){ST(tool);});
+});
+
+// Start screen animation - runs immediately
+animStart();
+</script>
+</body>
+</html>
